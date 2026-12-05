@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Termux Araç Paneli</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="ust">
+  <button id="menu-ac" class="ikon-dugme" aria-label="Menü">☰</button>
+  <div class="logo"><span class="logo-isaret">▌</span>Araç Paneli</div>
+  <input id="ara" type="search" placeholder="Araç ara…" autocomplete="off">
+  <button id="isler-dugme" class="ikon-dugme" title="Çalışan işler">⚙︎ <span id="is-sayisi">0</span></button>
+</header>
+
+<div class="duzen">
+  <aside id="menu" class="menu" aria-label="Araçlar">
+    <div id="menu-liste"></div>
+    <div class="menu-alt">
+      <button id="yenile" class="metin-dugme">↻ Listeyi yenile</button>
+      <div id="sunucu-bilgi" class="soluk"></div>
+    </div>
+  </aside>
+  <div id="perde" class="perde"></div>
+
+  <main id="icerik">
+    <section id="karsilama" class="karsilama">
+      <h1>Termux ↔ Tarayıcı köprüsü</h1>
+      <p>Soldaki menüden bir araç seç. Arayüz o araca göre şekillenir: kayıttaki hazır eylemler ve aracın kendi
+        <code>--help</code> çıktısından üretilen seçenekler form olarak gelir. Her aracın yanındaki
+        <b class="i-rozet">i</b> düğmesi ne yaptığını, nasıl kullanılacağını ve neye ihtiyaç duyduğunu gösterir.</p>
+      <p class="uyari-kutu">Bu araçları yalnızca kendi cihaz ve ağlarında ya da yazılı izin aldığın sistemlerde kullan.</p>
+    </section>
+
+    <section id="arac" class="arac gizli">
+      <div class="arac-baslik">
+        <div id="arac-ikon" class="arac-ikon"></div>
+        <div class="arac-ad-kutu">
+          <h2 id="arac-ad"></h2>
+          <div id="arac-rozetler" class="rozetler"></div>
+          <p id="arac-ozet" class="soluk"></p>
+        </div>
+        <div class="arac-dugmeler">
+          <button id="bilgi-dugme" class="i-dugme buyuk" title="Bilgi">i</button>
+          <button id="kur-dugme" class="metin-dugme"></button>
+          <button id="tara-dugme" class="metin-dugme" title="--help çıktısını yeniden oku">↻ Yeniden tara</button>
+        </div>
+      </div>
+
+      <div id="arac-uyari" class="uyari-kutu gizli"></div>
+
+      <div id="betik-secim" class="alan gizli">
+        <label for="betik">Betik <span class="soluk">(koleksiyon)</span></label>
+        <select id="betik"></select>
+      </div>
+
+      <nav id="sekmeler" class="sekmeler"></nav>
+      <p id="eylem-aciklama" class="soluk"></p>
+      <form id="form" class="form" autocomplete="off"></form>
+
+      <div id="calistir-kutu" class="calistir-kutu">
+        <div class="alan">
+          <label for="ek">Ek argümanlar <span class="soluk">(isteğe bağlı)</span></label>
+          <input id="ek" type="text" placeholder="--ornek deger" spellcheck="false">
+        </div>
+        <div class="onizleme"><span class="soluk">Komut:</span> <code id="onizleme"></code></div>
+        <button id="calistir" class="ana-dugme">▶ Çalıştır</button>
+      </div>
+
+      <pre id="belge" class="belge gizli"></pre>
+    </section>
+
+    <section id="terminal" class="terminal">
+      <div class="terminal-ust">
+        <div id="is-sekmeleri" class="is-sekmeleri"></div>
+        <div class="terminal-dugmeler">
+          <button id="t-buyut" class="ikon-dugme" title="Büyüt/küçült">⤢</button>
+        </div>
+      </div>
+      <div id="ekranlar" class="ekranlar"><div class="bos soluk">Henüz çalışan bir iş yok.</div></div>
+      <div class="tuslar">
+        <button data-tus="&#9;">Tab</button>
+        <button data-tus="&#27;[A">↑</button>
+        <button data-tus="&#27;[B">↓</button>
+        <button data-tus="&#27;">Esc</button>
+        <button data-tus="&#3;" class="kirmizi">Ctrl+C</button>
+        <button data-tus="&#4;">Ctrl+D</button>
+        <button id="t-durdur" class="kirmizi">■ Durdur</button>
+        <button id="t-temizle">Temizle</button>
+        <button id="t-kapat">✕ Kapat</button>
+      </div>
+      <form id="girdi-form" class="girdi">
+        <span class="istem">›</span>
+        <input id="girdi" type="text" placeholder="Çalışan işe yanıt / komut yaz, Enter…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button class="ana-dugme kucuk">Gönder</button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal gizli" role="dialog" aria-modal="true">
+  <div class="modal-kutu">
+    <button id="modal-kapat" class="ikon-dugme modal-x" aria-label="Kapat">✕</button>
+    <div id="modal-icerik"></div>
+  </div>
+</div>
+
+<div id="anahtar-modal" class="modal gizli">
+  <div class="modal-kutu dar">
+    <h2>Erişim anahtarı</h2>
+    <p class="soluk">Termux'ta panel başlarken yazdırılan adresteki <code>#t=</code> sonrasındaki anahtarı yapıştır.</p>
+    <form id="anahtar-form"><input id="anahtar" type="text" placeholder="anahtar"><button class="ana-dugme">Bağlan</button></form>
+  </div>
+</div>
+
+<div id="bildirim" class="bildirim gizli"></div>
+<script src="app.js"></script>
+</body>
+</html>
