@@ -137,9 +137,9 @@
       "bilgi": {
         "ozet": "Birden fazla OSINT işlemini tek menüde toplayan otomatik araç.",
         "ne_yapar": "Farklı açık kaynak sorgularını (kullanıcı adı, alan adı vb.) bir menü üzerinden çalıştırır.",
-        "nasil": "Menülü bir araçtır: 'Etkileşimli' sekmesinden başlat, menü numaralarını giriş satırına yaz.",
-        "gereksinim": ["python", "requirements.txt"],
-        "root": false, "internet": true
+        "nasil": "Menülü bir araçtır: argüman verme, 'Etkileşimli' sekmesinden başlat; modül numarasını ve soruların yanıtını alttaki giriş satırına yaz. Açılışta root kontrolü yapıp kapanır: 'Sahte root (proot -0)' kutusu açık olmalı (pkg install proot). Arama, telefon, IP ve Sherlock modülleri böyle çalışır; MAC değiştirme ve servis yönetimi gerçek root ister. Sonuçlar 'less' ile gösterilir: pkg install less, çıkmak için q.",
+        "gereksinim": ["python", "requirements.txt", "proot", "less"],
+        "root": true, "internet": true
       }
     },
     {

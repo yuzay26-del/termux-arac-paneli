@@ -199,6 +199,10 @@ async function aracSec(id, { betik, yenile } = {}) {
       (d.kurulu && d.betikler ? "Bir betik seç; form o betiğe göre oluşturulacak." : "");
   }
   $("#calistir-kutu").classList.toggle("gizli", !durum.eylem);
+  const pk = $("#proot-kutu");
+  pk.classList.toggle("gizli", !d.kurulu || ["kabuk", "belge"].includes(d.tur));
+  $("#proot").checked = localStorage.getItem("panel-proot-" + d.id) === "1" || (!!d.bilgi?.root && localStorage.getItem("panel-proot-" + d.id) === null);
+  $("#proot-eksik").classList.toggle("gizli", !!d.proot_var);
   $("#sekmeler").classList.toggle("gizli", d.eylemler.length < 2);
   menuCiz();
 
@@ -299,7 +303,8 @@ function formDegerleri() {
 
 function istekGovdesi() {
   const d = durum.secili;
-  return { id: d.id, eylem: durum.eylem.id, alanlar: formDegerleri(), ek: $("#ek").value, betik: d.secili_betik };
+  return { id: d.id, eylem: durum.eylem.id, alanlar: formDegerleri(), ek: $("#ek").value, betik: d.secili_betik,
+    proot: !$("#proot-kutu").classList.contains("gizli") && $("#proot").checked };
 }
 
 let onizleZaman;
@@ -321,6 +326,10 @@ function onizle() {
 $("#form").addEventListener("input", onizle);
 $("#form").addEventListener("change", onizle);
 $("#ek").addEventListener("input", onizle);
+$("#proot").addEventListener("change", () => {
+  localStorage.setItem("panel-proot-" + durum.secili.id, $("#proot").checked ? "1" : "0");
+  onizle();
+});
 $("#form").addEventListener("submit", (e) => { e.preventDefault(); calistir(); });
 $("#calistir").addEventListener("click", calistir);
 

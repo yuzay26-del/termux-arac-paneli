@@ -12,6 +12,7 @@ import os
 import re
 import secrets
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -201,6 +202,7 @@ def arac_detay(a, betik=None, yenile=False):
     d["kurulum_var"] = bool(a.get("kur") or a.get("kaynak"))
     d["readme"] = kesif.readme_oku(a.get("dizin")) if a.get("dizin") else ""
     d["yardim_ham"] = ""
+    d["proot_var"] = bool(shutil.which("proot"))
     giris = a.get("giris")
 
     if a["tur"] == "koleksiyon" and a["kurulu"]:
@@ -422,6 +424,10 @@ class Isleyici(BaseHTTPRequestHandler):
                 a = arac_bul(g["id"])
                 d = arac_detay(a, g.get("betik"))
                 argv, eylem = komut_kur(d, g["eylem"], g.get("alanlar") or {}, g.get("ek", ""))
+                if g.get("proot") and a["tur"] != "kabuk":
+                    if not d["proot_var"]:
+                        raise ValueError("Sahte root için önce: pkg install proot")
+                    argv = ["proot", "-0"] + argv
                 if u.path == "/api/onizle":
                     return self._json({"komut": shlex.join(argv)})
                 baslik = "%s · %s" % (a.get("ad", a["id"]), eylem.get("etiket", eylem["id"]))

@@ -65,6 +65,12 @@
           <label for="ek">Ek argümanlar <span class="soluk">(isteğe bağlı)</span></label>
           <input id="ek" type="text" placeholder="--ornek deger" spellcheck="false">
         </div>
+        <label id="proot-kutu" class="alan bayrak gizli" for="proot">
+          <input type="checkbox" id="proot">
+          <span class="metin"><b>Sahte root (proot -0)</b>
+            <span id="proot-ipucu" class="ipucu">Araç root kontrolü yapıp kapanıyorsa bunu aç. Araç kendini root sanır;
+              gerçek root gerektiren işler (MAC değiştirme, ham soket) yine çalışmaz.<b id="proot-eksik" class="gizli"> Önce Termux'ta: pkg install proot</b></span></span>
+        </label>
         <div class="onizleme"><span class="soluk">Komut:</span> <code id="onizleme"></code></div>
         <button id="calistir" class="ana-dugme">▶ Çalıştır</button>
       </div>
