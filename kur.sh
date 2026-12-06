@@ -2,11 +2,18 @@
 # Termux Araç Paneli kurulumu
 #   bash kur.sh            -> kurar, 'panel' komutunu oluşturur
 #   bash kur.sh --baslat   -> kurduktan sonra paneli başlatır
+#   bash kur.sh --araclar  -> paneli kurar, ardından tüm araçları kurar (araclar-kur.sh)
+#   Seçenekler birlikte verilebilir: bash kur.sh --araclar --baslat
 set -e
+BASLAT=0; ARACLAR=0; EK=()
+for arg in "$@"; do
+  case "$arg" in --baslat) BASLAT=1 ;; --araclar) ARACLAR=1 ;; --metasploit|--ollama) EK+=("$arg") ;; esac
+done
 KAYNAK="$(cd "$(dirname "$0")" && pwd)"
 HEDEF="$HOME/arac-paneli"
 
 echo "[1/4] Paketler"
+yes | pkg update -y >/dev/null 2>&1 || true
 pkg install -y python git >/dev/null
 
 echo "[2/4] Dosyalar -> $HEDEF"
@@ -40,7 +47,13 @@ chmod +x "$HOME/.shortcuts/Arac-Paneli"
 grep -q 'go/bin' "$HOME/.bashrc" 2>/dev/null || echo 'export PATH=$PATH:$HOME/go/bin' >> "$HOME/.bashrc"
 
 echo
-echo "Kurulum tamam. Başlatmak için:  panel"
+echo "Panel kuruldu. Başlatmak için:  panel"
 echo "Yerel ağdan erişim için:        panel --lan"
-[ "$1" = "--baslat" ] && exec panel
+if [ "$ARACLAR" = 1 ]; then
+  echo; echo "Araçlar kuruluyor (10-30 dk)…"
+  set +e
+  bash "$HEDEF/araclar-kur.sh" "${EK[@]}"
+  set -e
+fi
+[ "$BASLAT" = 1 ] && exec panel
 exit 0

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0b0f14">
 <title>Termux Araç Paneli</title>
 <link rel="stylesheet" href="style.css">
@@ -28,6 +28,7 @@
   <div id="perde" class="perde"></div>
 
   <main id="icerik">
+   <div id="sayfa" class="sayfa">
     <section id="karsilama" class="karsilama">
       <h1>Termux Araç Paneli</h1>
       <div class="kart baslangic">
@@ -105,12 +106,15 @@
 
       <pre id="belge" class="belge gizli"></pre>
     </section>
+   </div>
 
-    <section id="terminal" class="terminal">
+    <section id="terminal" class="terminal kucuk">
       <div class="terminal-ust">
         <div id="is-sekmeleri" class="is-sekmeleri"></div>
         <div class="terminal-dugmeler">
-          <button id="t-buyut" class="ikon-dugme" title="Büyüt/küçült">⤢</button>
+          <button id="t-kucuk" class="ikon-dugme" data-hal="kucuk" title="Küçült (yalnızca sekmeler)">▾</button>
+          <button id="t-yarim" class="ikon-dugme" data-hal="yarim" title="Yarım ekran">▭</button>
+          <button id="t-tam" class="ikon-dugme" data-hal="tam" title="Tam ekran">⛶</button>
         </div>
       </div>
       <div id="ekranlar" class="ekranlar"><div class="bos soluk">Henüz çalışan bir iş yok. Bir araç seçip ▶ Çalıştır'a bas; çıktı burada görünecek.</div></div>

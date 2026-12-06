@@ -500,7 +500,7 @@
         "«Siteyi tara» kartını seç.",
         "Adresi http:// veya https:// ile yaz.",
         "Neleri çıkarmak istediğini işaretle, ▶ Çalıştır'a bas.",
-        "Panel aracın sorularını otomatik yanıtlar; sonuçlar terminalde listelenir. «Kaydet» işaretliyse dosyaya da yazılır."
+        "Panel aracın sorularını otomatik yanıtlar; sonuçlar terminalde listelenir. «Kaydet» işaretliyse ~/araclar/WebSift içinde websift-TARİH klasörüne yazılır."
       ],
       "eylemler": [
         {
@@ -565,7 +565,10 @@
             },
             {
               "alan": "kaydet",
-              "evet": "y",
+              "evet": [
+                "y",
+                "websift-{zaman}"
+              ],
               "hayir": "n"
             }
           ]
@@ -586,18 +589,18 @@
       "bilgi": {
         "ozet": "Telefon, IP, e-posta ve kullanıcı adı sorgularını tek menüde toplayan OSINT aracı.",
         "ne_yapar": "Modüller: 1 Truecaller (numara sahibi), 2 Shodan (IP'deki açık servisler), 3 IP konumu, 4 IntelX (sızıntı arama), 5 E-posta doğrulama (Hunter), 6 Sherlock (kullanıcı adı), 7 MAC değiştirme, 8 CredFetch (yerel veritabanında arama), 9 API anahtarlarını ayarla.",
-        "nasil": "Açılışta root kontrolü yapar; panel «Sahte root» ile bunu geçer. 7 numaralı MAC değiştirme gerçek root ister, çalışmaz. 1, 2, 4 ve 5 numaralı modüller ilgili sitenin API anahtarını ister; 3 ve 6 anahtarsız çalışır.",
+        "nasil": "Kurulum betiği aracın root kontrolünü kapatır ve gömülü (boş gelen) Sherlock yerine kurulu sherlock komutunu kullandırır; «Sahte root» gerekmez. 7 numaralı MAC değiştirme gerçek root ister, çalışmaz. 1, 2, 4 ve 5 numaralı modüller ilgili sitenin API anahtarını ister; 3 ve 6 anahtarsız çalışır.",
         "gereksinim": [
-          "python",
-          "proot",
+          "python 3.10+",
           "less",
+          "sherlock",
           "API anahtarları (isteğe bağlı)"
         ],
-        "root": true,
+        "root": false,
         "internet": true
       },
       "kullanim": [
-        "«Sahte root (proot -0)» kutusunun işaretli olduğundan emin ol, «H.I.V.E'yi başlat»a bas.",
+        "«H.I.V.E'yi başlat»a bas. (Eski kurulumda root hatası alırsan önce ana sayfadan «Tüm araçları kur / güncelle»yi bir kez çalıştır.)",
         "İlk açılışta API anahtarlarını sorar (TRUECALLER_ID, SHODAN_API, INTELX_API, HUNTER_API, DBFILE). Anahtarın yoksa her soruda terminalin altındaki «⏎ Enter» düğmesine basarak geç.",
         "Menü gelince terminalin üstündeki hızlı düğmelerden modülü seç: anahtarsız çalışanlar «3 · IP konumu» ve «6 · Sherlock».",
         "Modülün sorusunu (IP, kullanıcı adı…) alttaki giriş satırına yazıp Enter'a bas.",
@@ -1612,7 +1615,8 @@
         "gereksinim": [
           "python",
           "requests",
-          "wafw00f"
+          "wafw00f",
+          "katana (yalnızca Gezip tara)"
         ],
         "root": false,
         "internet": true
@@ -1723,7 +1727,7 @@
         {
           "id": "gez",
           "etiket": "Gezip tara",
-          "aciklama": "Önce siteyi gezip parametreli adresleri bulur, sonra test eder (--crawl).",
+          "aciklama": "Önce siteyi katana ile gezip parametreli adresleri bulur, sonra test eder (--crawl). katana kurulum betiğiyle gelir.",
           "alanlar": [
             {
               "ad": "u",
@@ -1884,14 +1888,13 @@
       "bilgi": {
         "ozet": "Hedef üzerinde otomatik tarama yapıp zafiyet raporu (PDF) üretir.",
         "ne_yapar": "Sırasıyla Nmap ile port/servis taraması, CVE araması, isteğe bağlı web taraması (Nikto/SQLMap) ve risk değerlendirmesi yapar; sonucu reports/ klasörüne PDF olarak yazar.",
-        "nasil": "Çalışma ihtimali düşük: tarama modülü SYN (-sS), UDP ve işletim sistemi tespiti kullanıyor, bunlar gerçek root ister. Root'suz telefonda hata verebilir. Başlarken 'Do you have authorization' diye sorar; yalnızca izinli hedefte 'yes' yaz.",
+        "nasil": "Orijinal tarama modülü SYN (-sS), UDP (-sU) ve OS tespiti (-O) kullanıyor; bunlar root ister. Kurulum betiği bunları root'suz TCP bağlantı taramasına (-sT) çevirir, OS tahmini ping TTL değerinden yapılır. UDP portları taranmaz. Başlarken 'Do you have authorization' diye sorar; yalnızca izinli hedefte 'yes' yaz.",
         "gereksinim": [
           "nmap",
           "python-nmap",
-          "reportlab",
-          "gerçek root (tam tarama için)"
+          "reportlab"
         ],
-        "root": true,
+        "root": false,
         "internet": true
       },
       "kullanim": [

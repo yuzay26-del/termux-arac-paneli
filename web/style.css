@@ -33,7 +33,7 @@ code, pre { font-family: var(--mono); }
 #menu-ac { display: none; }
 
 /* ---------- düzen */
-.duzen { display: grid; grid-template-columns: 290px 1fr; height: calc(100vh - 53px); }
+.duzen { display: grid; grid-template-columns: 290px 1fr; height: calc(100vh - 53px); height: calc(100dvh - 53px); }
 .menu { overflow-y: auto; border-right: 1px solid var(--cizgi); background: var(--panel); display: flex; flex-direction: column; }
 #menu-liste { flex: 1; padding: 6px 0; }
 .menu-alt { padding: 10px 14px; border-top: 1px solid var(--cizgi); font-size: 12px; }
@@ -57,7 +57,9 @@ code, pre { font-family: var(--mono); }
   border: 1px solid var(--vurgu); color: var(--vurgu); font: italic 700 11px Georgia, serif; }
 .perde { display: none; }
 
-main { overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
+/* Sayfa ve terminal ayrı alanlar: terminal sayfanın üstüne binmez, sayfa kendi içinde kayar */
+main { overflow: hidden; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.sayfa { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
 .karsilama, .arac { padding: 18px 22px; }
 .karsilama h1 { margin: 6px 0 10px; font-size: 22px; }
 .karsilama p { max-width: 720px; }
@@ -115,9 +117,15 @@ main { overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
   font-size: 13px; max-height: 60vh; overflow: auto; }
 
 /* ---------- terminal */
-.terminal { margin-top: auto; border-top: 1px solid var(--cizgi); background: #05080b; display: flex; flex-direction: column;
-  height: 42vh; min-height: 220px; position: sticky; bottom: 0; }
-.terminal.buyuk { height: 78vh; }
+.terminal { flex: 0 0 auto; border-top: 2px solid var(--vurgu); background: #05080b; display: flex; flex-direction: column; min-height: 0; }
+.terminal.yarim { flex-basis: 50%; }
+.terminal.kucuk > :not(.terminal-ust) { display: none !important; }
+.terminal.tam { position: fixed; inset: 0; z-index: 45; height: 100vh; height: 100dvh; border-top: none;
+  padding-bottom: env(safe-area-inset-bottom); }
+.terminal.tam .ekran { font-size: 13.5px; }
+.terminal-dugmeler .ikon-dugme.secili { border-color: var(--vurgu); color: var(--vurgu); }
+.terminal-ust { min-height: 40px; }
+.terminal.kucuk .terminal-ust { cursor: pointer; }
 .terminal-ust { display: flex; align-items: center; border-bottom: 1px solid #17202b; }
 .is-sekmeleri { flex: 1; display: flex; overflow-x: auto; }
 .is-sekme { display: flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 12px; cursor: pointer; white-space: nowrap;
@@ -183,12 +191,8 @@ a { color: var(--renk, var(--vurgu)); }
   .perde.acik { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(0,0,0,.5); }
   .karsilama, .arac { padding: 14px; }
   .form { grid-template-columns: 1fr; }
-  .terminal { height: 46vh; }
   .ana-dugme { justify-self: stretch; }
 }
-/* kabuk ve etkileşimli araçlarda terminal öne çıkar */
-body.kip-kabuk .terminal { height: calc(100vh - 230px); }
-body.kip-belge .terminal { height: 160px; min-height: 160px; }
 
 /* ---------- kartlar, kullanım, eylem kartları (v2) */
 .kart { background: var(--panel); border: 1px solid var(--cizgi); border-radius: var(--yaricap); padding: 14px 16px; margin-top: 14px; }
@@ -240,3 +244,14 @@ body.kip-belge .terminal { height: 160px; min-height: 160px; }
 }
 .yerine-kutu { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #e2e8f0; }
 .yerine-not { margin: 8px 0; padding: 8px 12px; border-left: 3px solid #34d399; background: #0b1f17; color: #a7f3d0; border-radius: 4px; }
+
+/* terminal: dokunmatikte daha büyük tuşlar */
+@media (max-width: 860px) {
+  .terminal.yarim { flex-basis: 55%; }
+  .tuslar button { padding: 7px 11px; font-size: 13px; }
+  .terminal-dugmeler .ikon-dugme { padding: 6px 11px; }
+  .is-sekme { padding: 9px 12px; }
+  #girdi { font-size: 16px; }   /* 16px altı iOS/Android'de odaklanınca sayfayı yakınlaştırır */
+}
+.is-sekmeleri:empty::before { content: "▸ Terminal · henüz iş yok"; padding: 9px 12px; color: var(--soluk); font-size: 12px; }
+.terminal.tam #t-kucuk::after { content: " Küçült"; }

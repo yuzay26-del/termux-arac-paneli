@@ -125,7 +125,6 @@ async function hepsiniKur() {
     const v = await api("/api/kur-hepsi", { metasploit: msf, ollama });
     isEkle(v.is, true);
     durum.kurulumIsi = { is: v.is.id, arac: null };
-    $("#terminal").scrollIntoView({ behavior: "smooth" });
   } catch (e) { bildir(e.message, true); }
 }
 $("#hepsini-kur").addEventListener("click", hepsiniKur);
@@ -192,6 +191,9 @@ async function aracSec(id, { betik, yenile } = {}) {
   const kb = kategoriBilgi(d.kategori);
   document.documentElement.style.setProperty("--vurgu", kb.renk);
   document.body.className = "kip-" + d.tur;
+  // Araç sayfası açılınca: Terminal aracında terminal tam ekran, diğerlerinde telefonda küçülür (form rahat görünsün)
+  if (d.tur === "kabuk") terminalHal(mobil() ? "tam" : "yarim");
+  else if (mobil()) terminalHal("kucuk");
 
   $("#karsilama").classList.add("gizli");
   $("#arac").classList.remove("gizli");
@@ -445,9 +447,8 @@ async function calistir() {
     if (durum.eylem.tip === "etkilesimli" || d.hizli_tuslar?.length) {
       bildir(d.hizli_tuslar?.length ? "Başladı. Menü seçimleri için terminalin üstündeki düğmeleri kullan." :
         "Başladı. Aracın sorularını alttaki satıra yazıp Enter'a bas.");
-      $("#girdi").focus();
+      if (!mobil()) $("#girdi").focus();   // telefonda klavye açılıp sayfayı kaydırmasın
     }
-    if (innerWidth < 860) $("#terminal").scrollIntoView({ behavior: "smooth" });
   } catch (e) { bildir(e.message, true); }
 }
 
@@ -644,6 +645,7 @@ function isEkle(ozet, sec) {
   $("#ekranlar .bos")?.remove();
   $("#ekranlar").append(ekran.el);
   akisBagla(kayit);
+  if (sec) terminalAc();
   if (sec || !durum.aktifIs) isSec(ozet.id);
   else { ekran.el.classList.add("gizli"); isSekmeleriCiz(); }
 }
@@ -695,7 +697,7 @@ function isSekmeleriCiz() {
     if (o.kod == null) calisan++;
     kutu.append(el("div", {
       class: "is-sekme" + (id === durum.aktifIs ? " secili" : "") + (o.kod == null ? "" : o.kod === 0 ? " bitti" : " hatali"),
-      title: o.komut, onclick: () => isSec(id),
+      title: o.komut, onclick: (e) => { e.stopPropagation(); isSec(id); terminalAc(); },
     }, el("span", { class: "nokta" }), o.baslik));
   }
   $("#is-sayisi").textContent = calisan;
@@ -751,8 +753,28 @@ $("#t-kapat").addEventListener("click", async () => {
   if (kalan.length) isSec(kalan[kalan.length - 1]);
   else { $("#ekranlar").append(el("div", { class: "bos soluk", text: "Henüz çalışan bir iş yok." })); isSekmeleriCiz(); }
 });
-$("#t-buyut").addEventListener("click", () => $("#terminal").classList.toggle("buyuk"));
-$("#isler-dugme").addEventListener("click", () => { $("#terminal").scrollIntoView({ behavior: "smooth" }); $("#girdi").focus(); });
+/* ------------------------------------------------------------ terminal boyutu: kucuk | yarim | tam */
+function mobil() { return innerWidth < 860; }
+function terminalHal(hal) {
+  const t = $("#terminal");
+  for (const h of ["kucuk", "yarim", "tam"]) t.classList.toggle(h, h === hal);
+  document.querySelectorAll(".terminal-dugmeler [data-hal]").forEach((b) => b.classList.toggle("secili", b.dataset.hal === hal));
+  document.body.classList.toggle("terminal-tam", hal === "tam");
+  const k = durum.isler.get(durum.aktifIs);
+  if (k && hal !== "kucuk") requestAnimationFrame(() => { k.ekran.el.scrollTop = k.ekran.el.scrollHeight; });
+}
+function terminalAc() {   // bir iş başlayınca ya da sekmesine dokununca
+  const t = $("#terminal");
+  if (t.classList.contains("kucuk")) terminalHal(mobil() ? "tam" : "yarim");
+}
+document.querySelectorAll(".terminal-dugmeler [data-hal]").forEach((b) =>
+  b.addEventListener("click", (e) => { e.stopPropagation(); terminalHal(b.dataset.hal); }));
+$(".terminal-ust").addEventListener("click", () => { if ($("#terminal").classList.contains("kucuk")) terminalHal(mobil() ? "tam" : "yarim"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("#terminal").classList.contains("tam")) terminalHal(mobil() ? "kucuk" : "yarim"); });
+terminalHal("kucuk");
+$("#isler-dugme").addEventListener("click", () => {
+  terminalHal($("#terminal").classList.contains("kucuk") ? (mobil() ? "tam" : "yarim") : "kucuk");
+});
 
 /* ------------------------------------------------------------ başlangıç */
 async function basla() {

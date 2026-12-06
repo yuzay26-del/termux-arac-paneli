@@ -354,13 +354,16 @@ def komut_kur(d, eylem_id, degerler, ek=""):
         argv.extend(shlex.split(ek))
     if not argv:
         raise ValueError("Komut oluşturulamadı")
+    yer = dict(temiz, zaman=time.strftime("%Y%m%d-%H%M%S"))  # {zaman}: benzersiz dosya/klasör adı için
     for g in eylem.get("girdiler", []):
         if isinstance(g, str):
-            girdiler.append(_yer_doldur(g, temiz))
+            girdiler.append(_yer_doldur(g, yer))
         else:
             v = temiz.get(g["alan"])
             if "evet" in g:
-                girdiler.append(g["evet"] if v else g.get("hayir", ""))
+                secilen = g["evet"] if v else g.get("hayir")
+                if secilen is not None:  # null = bu soru sorulmaz, hiçbir şey gönderme
+                    girdiler.extend(_yer_doldur(x, yer) for x in (secilen if isinstance(secilen, list) else [secilen]))
             else:
                 girdiler.append("" if v in (None, False) else str(v))
     eylem = dict(eylem, girdiler_hazir=girdiler)

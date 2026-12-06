@@ -32,6 +32,8 @@ pipk() {
 depo() {  # depo <kullanici/depo> <klasor-adi>
   local hedef="$ARAC_DIZIN/$2"
   if [ -d "$hedef/.git" ]; then
+    # Termux uyarlamaları (aşağıda) dosyaları değiştirir; güncellemeden önce geri al, sonra yeniden uygula
+    git -C "$hedef" checkout -q -- . 2>/dev/null
     git -C "$hedef" pull --ff-only -q || git -C "$hedef" fetch -q
   else
     git clone --depth 1 -q "https://github.com/$1.git" "$hedef"
@@ -58,6 +60,9 @@ baslik "2/6 Go araçları (derleme birkaç dakika sürebilir)"
 for t in xsubfind3r xurlfind3r xcrawl3r; do
   echo -e "${SARI}-- $t${SIFIR}"; goarac "$t"; sonuc "$t" $?
 done
+echo -e "${SARI}-- katana (XSS Vibes «Gezip tara» için)${SIFIR}"
+go install -v github.com/projectdiscovery/katana/cmd/katana@latest 2>&1 | tail -n 3
+sonuc "katana" "${PIPESTATUS[0]}"
 
 # ------------------------------------------------------------------ 3. pip ile kurulan komutlar
 baslik "3/6 Python komut araçları"
@@ -99,6 +104,27 @@ echo -e "${SARI}-- TrafficWatch${SIFIR}"; pipk scapy colorama pyfiglet; sonuc "T
 echo -e "${SARI}-- Koleksiyon (ortak paketler)${SIFIR}"
 pipk requests beautifulsoup4 colorama tqdm python-whois dnspython; sonuc "Koleksiyon ortak paketleri" $?
 
+# ------------------------------------------------------------------ Termux uyarlamaları
+# Kaynak kodları incelendi; Termux'ta takılan yerler root'suz karşılıklarıyla değiştiriliyor.
+echo -e "${SARI}-- Termux uyarlamaları${SIFIR}"
+H="$ARAC_DIZIN/H.I.V.E/hive.py"
+if [ -f "$H" ]; then
+  # 1) "sudo ile çalıştır" root kontrolü: araç root gerektiren tek modül (MAC değiştirme) dışında root istemiyor
+  sed -i 's/^    if os.geteuid() != 0:/    if False:  # Termux: root kontrolü kapatıldı/' "$H"
+  # 2) Gömülü Sherlock klasörü depoda boş geliyor: pip ile kurulan sherlock komutunu kullan
+  sed -i 's#python Extras/sherlock/sherlock/sherlock.py {target}#sherlock {target}#' "$H"
+  grep -q "if False:  # Termux" "$H"; sonuc "H.I.V.E uyarlaması (root kontrolü, Sherlock)" $?
+fi
+S="$ARAC_DIZIN/AutoPentestX/modules/scanner.py"
+if [ -f "$S" ]; then
+  # SYN (-sS), UDP (-sU) ve OS tespiti (-O) ham soket ister; root'suz TCP bağlantı taramasına (-sT) çevir.
+  # OS tespiti, aracın kendi TTL (ping) yedeğine düşer.
+  sed -i -e "s/arguments='-O -Pn'/arguments='-sT -Pn -F'/"          -e "s/arguments='-sS -sV -T4 -Pn --top-ports 1000'/arguments='-sT -sV -T4 -Pn --top-ports 1000'/"          -e "s/arguments='-sU -Pn --top-ports 20'/arguments='-sT -Pn --top-ports 20'/" "$S"
+  ! grep -q -- "-sS\|-sU\|'-O " "$S"; sonuc "AutoPentestX uyarlaması (root'suz nmap)" $?
+fi
+W="$ARAC_DIZIN/WebSift/WebSift/websift.sh"
+[ -f "$W" ] && chmod +x "$W"
+
 echo -e "${SARI}-- Yerleşik betikler (çalışmayan araçların yerine yazılanlar)${SIFIR}"
 mkdir -p "$HOME/.cache/arac-paneli"
 if [ -f "$PANEL_DIZIN/yardimcilar/kanca.c" ]; then
@@ -134,7 +160,7 @@ baslik "Özet"
 for satir in "${OZET[@]}"; do echo -e "  $satir"; done
 echo
 echo -e "Kontrol:"
-for k in nmap xsubfind3r xurlfind3r xcrawl3r sherlock user-scanner sqlmap tor torsocks proot clang ollama; do
+for k in nmap xsubfind3r xurlfind3r xcrawl3r katana sherlock user-scanner sqlmap tor torsocks proot clang ollama; do
   if command -v "$k" >/dev/null 2>&1; then echo -e "  ${YESIL}✔${SIFIR} $k"; else echo -e "  ${KIRMIZI}✘${SIFIR} $k"; fi
 done
 echo

@@ -69,11 +69,19 @@ bash ~/arac-paneli/araclar-kur.sh --ollama     # YZ Güvenlik Asistanı için
 
 ## Kurulum (Termux)
 
+İlk kurulum (panel + tüm araçlar, ardından panel açılır) — Termux'a tek satır olarak yapıştır:
+
 ```bash
-pkg install -y git python
-git clone <bu-depo> ~/arac-paneli-kaynak
-bash ~/arac-paneli-kaynak/kur.sh --baslat
+pkg update -y && pkg install -y git python && git clone https://github.com/yuzay26-del/termux-arac-paneli ~/arac-paneli-kaynak && bash ~/arac-paneli-kaynak/kur.sh --araclar --baslat
 ```
+
+Güncelleme:
+
+```bash
+cd ~/arac-paneli-kaynak && git pull && bash kur.sh --araclar --baslat
+```
+
+Yalnızca panel (araçları sonra panelden kurmak için): `bash ~/arac-paneli-kaynak/kur.sh --baslat`
 
 Sonraki seferlerde yalnızca:
 
