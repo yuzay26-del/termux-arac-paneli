@@ -84,7 +84,51 @@ async function araclariYukle() {
   durum.kategoriler = v.kategoriler;
   $("#sunucu-bilgi").textContent = `Araç klasörü: ${v.arac_dizini}` + (v.pty ? "" : " · PTY yok (sınırlı terminal)");
   menuCiz();
+  kartlariCiz();
+  hizliTuslariCiz();
 }
+
+/* ana sayfadaki araç kartları */
+function kartlariCiz() {
+  const kutu = $("#arac-kartlari");
+  const sira = Object.keys(durum.kategoriler);
+  const liste = [...durum.araclar].filter((a) => !a.calismaz)
+    .sort((x, y) => (sira.indexOf(x.kategori) + 1 || 99) - (sira.indexOf(y.kategori) + 1 || 99));
+  doldur(kutu, liste.map((a) => {
+    const kb = kategoriBilgi(a.kategori);
+    return el("button", { class: "arac-kart" + (a.kurulu ? "" : " kurulu-degil"), style: `--renk:${kb.renk}`, onclick: () => aracSec(a.id) },
+      el("span", { class: "ust-satir" }, el("span", { text: aracIkon(a) }), a.ad,
+        el("span", { class: "durum", title: a.kurulu ? "Kurulu" : "Kurulu değil" })),
+      el("p", { text: a.ozet }));
+  }));
+}
+
+function anaSayfa() {
+  menuAc(false);
+  durum.secili = null;
+  document.body.className = "";
+  document.documentElement.style.removeProperty("--vurgu");
+  localStorage.removeItem("panel-son-arac");
+  $("#arac").classList.add("gizli");
+  $("#karsilama").classList.remove("gizli");
+  menuCiz();
+}
+$("#ana-sayfa").addEventListener("click", anaSayfa);
+
+async function hepsiniKur() {
+  const msf = $("#msf-dahil").checked;
+  if (!confirm("Termux'ta çalışan tüm araçlar ek paketleriyle kurulsun/güncellensin mi?\n\n" +
+    "İlk kurulum 10-30 dakika sürebilir ve birkaç yüz MB indirir" + (msf ? " (Metasploit ile ~1 GB daha)" : "") +
+    ".\nİlerleme alttaki terminalde görünür; bu sırada paneli kapatma.")) return;
+  try {
+    const v = await api("/api/kur-hepsi", { metasploit: msf });
+    isEkle(v.is, true);
+    durum.kurulumIsi = { is: v.is.id, arac: null };
+    $("#terminal").scrollIntoView({ behavior: "smooth" });
+  } catch (e) { bildir(e.message, true); }
+}
+$("#hepsini-kur").addEventListener("click", hepsiniKur);
+$("#menu-kur").addEventListener("click", () => { anaSayfa(); hepsiniKur(); });
 
 function menuCiz() {
   const filtre = $("#ara").value.trim().toLocaleLowerCase("tr");
@@ -105,7 +149,7 @@ function menuCiz() {
       el("span", { class: "nokta", style: `background:${kb.renk}` }), kat));
     for (const a of gruplar.get(kat)) {
       const oge = el("div", {
-        class: "menu-oge" + (a.kurulu ? "" : " kurulu-degil") + (durum.secili?.id === a.id ? " secili" : ""),
+        class: "menu-oge" + (a.kurulu ? "" : " kurulu-degil") + (a.calismaz ? " calismaz" : "") + (durum.secili?.id === a.id ? " secili" : ""),
         style: `--renk:${kb.renk}`, title: a.ozet,
         onclick: () => aracSec(a.id),
       },
@@ -165,11 +209,21 @@ async function aracSec(id, { betik, yenile } = {}) {
 
   const uyari = $("#arac-uyari");
   const uyarilar = [];
-  if (!d.kurulu) uyarilar.push(d.kurulum_var ? "Bu araç kurulu değil. Yukarıdaki «Kur» düğmesiyle kurabilirsin." : "Bu araç kurulu değil.");
+  if (!d.kurulu && !d.calismaz) uyarilar.push(d.kurulum_var ? "Bu araç kurulu değil. Yukarıdaki «⬇ Kur» düğmesine bas (ya da ana sayfadan «Tüm araçları kur»)." : "Bu araç kurulu değil.");
   if (d.uyari) uyarilar.push(d.uyari);
-  if (d.bilgi?.root) uyarilar.push("Bu araç Android'de genellikle root ister; root yoksa bazı özellikleri çalışmaz.");
+  if (d.bilgi?.root && !d.calismaz) uyarilar.push("Bu araç Android'de normalde root ister; aşağıdaki «Sahte root» kutusu çoğu zaman yeterlidir, ama gerçek root isteyen özellikleri çalışmaz.");
   uyari.textContent = uyarilar.join(" ");
   uyari.classList.toggle("gizli", !uyarilar.length);
+
+  // Termux'ta çalışmayan araç: nedenini göster, çalıştırma alanlarını gizle
+  const cz = $("#calismaz-kutu");
+  cz.classList.toggle("gizli", !d.calismaz);
+  if (d.calismaz) doldur(cz, el("b", { text: "⛔ Bu araç Termux'ta çalışmaz" }), d.calismaz);
+
+  // Nasıl kullanılır? — kayıttaki adımlar, yoksa eylemlerden üretilmiş genel adımlar
+  const adimlar = d.kullanim?.length ? d.kullanim : genelAdimlar(d);
+  doldur($("#kullanim-adimlar"), adimlar.map((s) => el("li", { text: s })));
+  $("#kullanim").classList.toggle("gizli", !!d.calismaz || !adimlar.length);
 
   // koleksiyon: betik seçimi
   const bs = $("#betik-secim");
@@ -186,24 +240,28 @@ async function aracSec(id, { betik, yenile } = {}) {
   belge.classList.toggle("gizli", d.tur !== "belge");
   if (d.tur === "belge") belge.textContent = d.readme || (d.kurulu ? "README bulunamadı." : "Önce kur.");
 
-  // sekmeler (eylemler)
-  const sekmeler = $("#sekmeler");
-  sekmeler.replaceChildren(...d.eylemler.map((e) =>
-    el("button", { class: "sekme", "data-id": e.id, text: e.etiket, onclick: () => eylemSec(e.id) })));
+  // eylem kartları: "Ne yapmak istiyorsun?"
+  const TIP_ADI = { sablon: "form", otomatik: "tüm seçenekler", senaryo: "soruları otomatik yanıtlar", etkilesimli: "etkileşimli" };
+  doldur($("#sekmeler"), d.eylemler.map((e) =>
+    el("button", { class: "eylem-kart", "data-id": e.id, onclick: () => eylemSec(e.id, true) },
+      el("b", { text: e.etiket }),
+      e.aciklama ? el("span", { text: e.aciklama }) : null,
+      el("em", { class: "tip", text: TIP_ADI[e.tip] || e.tip }))));
   const varsayilan = d.eylemler.find((e) => e.id === localStorage.getItem("panel-eylem-" + d.id)) || d.eylemler[0];
   if (varsayilan) eylemSec(varsayilan.id);
   else {
     durum.eylem = null;
     $("#form").replaceChildren();
-    $("#eylem-aciklama").textContent = d.tur === "belge" ? "" :
-      (d.kurulu && d.betikler ? "Bir betik seç; form o betiğe göre oluşturulacak." : "");
+    $("#eylem-aciklama").textContent = d.tur === "belge" || d.calismaz ? "" :
+      (d.kurulu && d.betikler ? "Yukarıdan bir betik seç; form o betiğe göre oluşturulacak." : "");
   }
   $("#calistir-kutu").classList.toggle("gizli", !durum.eylem);
+  $("#eylem-baslik").classList.toggle("gizli", d.eylemler.length < 2 || d.tur === "kabuk");
+  $("#sekmeler").classList.toggle("gizli", d.eylemler.length < 2 || d.tur === "kabuk");
   const pk = $("#proot-kutu");
-  pk.classList.toggle("gizli", !d.kurulu || ["kabuk", "belge"].includes(d.tur));
+  pk.classList.toggle("gizli", !d.kurulu || ["kabuk", "belge", "yerlesik"].includes(d.tur) || !!d.calismaz);
   $("#proot").checked = localStorage.getItem("panel-proot-" + d.id) === "1" || (!!d.bilgi?.root && localStorage.getItem("panel-proot-" + d.id) === null);
   $("#proot-eksik").classList.toggle("gizli", !!d.proot_var);
-  $("#sekmeler").classList.toggle("gizli", d.eylemler.length < 2);
   menuCiz();
 
   if (d.tur === "kabuk") kabukAc(d);
@@ -220,18 +278,54 @@ function rozetCiz(kutu, d) {
   );
 }
 
-function eylemSec(id) {
+function genelAdimlar(d) {
+  if (d.tur === "belge") return ["Belgeyi aşağıda oku.", "Denemek istediğin komutu Termux Terminali'ne yapıştır."];
+  if (!d.eylemler.length) return [];
+  const s = [];
+  if (!d.kurulu) s.push("Önce yukarıdaki «⬇ Kur» düğmesiyle aracı kur.");
+  if (d.eylemler.some((e) => e.tip === "otomatik"))
+    s.push("«Tüm seçenekler» kartı aracın kendi yardımından üretildi: her kutunun altındaki açıklama o seçeneğin ne yaptığını söyler.");
+  s.push("Bir kart seç, gerekli (*) alanları doldur ve ▶ Çalıştır'a bas.");
+  s.push("Araç soru sorarsa ya da form yoksa «Etkileşimli» kartından başlat ve soruları terminalin altındaki satırdan yanıtla.");
+  s.push("Ne yaptığından emin değilsen sağ üstteki i düğmesine ve aracın yardım çıktısına bak.");
+  return s;
+}
+
+function eylemSec(id, tiklandi) {
   const d = durum.secili;
   const e = d.eylemler.find((x) => x.id === id);
   durum.eylem = e;
   localStorage.setItem("panel-eylem-" + d.id, id);
   for (const s of $("#sekmeler").children) s.classList.toggle("secili", s.dataset.id === id);
-  $("#eylem-aciklama").textContent = e.aciklama || "";
+  $("#eylem-aciklama").textContent = e.tip === "senaryo"
+    ? (e.aciklama || "") + " Bu araç normalde soru sorar; panel cevapları bu formdan alıp sırayla yazar."
+    : (e.aciklama || "");
   formCiz(e);
   $("#calistir-kutu").classList.toggle("gizli", e.tip === "etkilesimli" && d.tur === "kabuk");
-  $("#calistir").textContent = e.tip === "etkilesimli" ? "▶ Başlat" : "▶ Çalıştır";
+  $("#ornek-doldur").classList.toggle("gizli", !e.ornek);
+  const cal = $("#calistir");
+  if (!d.kurulu) cal.textContent = d.kurulum_var ? "⬇ Önce kur" : "Kurulu değil";
+  else cal.textContent = e.tip === "etkilesimli" ? "▶ Başlat" : "▶ Çalıştır";
   onizle();
+  if (tiklandi) $("#form").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
+
+$("#ornek-doldur").addEventListener("click", () => {
+  const ornek = durum.eylem?.ornek || {};
+  for (const [ad, deger] of Object.entries(ornek)) {
+    const g = $("#form").querySelector(`[name="${CSS.escape(ad)}"]`);
+    if (!g) continue;
+    if (g.type === "checkbox") g.checked = !!deger; else g.value = deger;
+  }
+  onizle();
+  bildir("Örnek değerler dolduruldu; kendi hedefinle değiştir.");
+});
+$("#form-temizle").addEventListener("click", () => {
+  for (const a of durum.eylem?.alanlar || []) alanBellek(a.ad, null);
+  formCiz(durum.eylem);
+  $("#ek").value = "";
+  onizle();
+});
 
 function formCiz(e) {
   const form = $("#form");
@@ -258,7 +352,8 @@ function formCiz(e) {
 function alanCiz(a) {
   const kimlik = "f-" + a.ad.replace(/[^\w-]/g, "_");
   const ara = (a.etiket + " " + (a.yardim || "")).toLocaleLowerCase("tr");
-  const kayitli = alanBellek(a.ad);
+  const bellek = alanBellek(a.ad);
+  const kayitli = bellek !== "" ? bellek : (a.varsayilan === undefined || a.varsayilan === true ? (a.varsayilan ? "1" : "") : String(a.varsayilan));
   if (a.tur === "bayrak") {
     return el("label", { class: "alan bayrak", "data-alan": a.ad, "data-ara": ara, for: kimlik },
       el("input", { type: "checkbox", id: kimlik, name: a.ad, checked: kayitli === "1" }),
@@ -289,8 +384,8 @@ function alanCiz(a) {
 function alanBellek(ad, deger) {
   const k = `panel-alan-${durum.secili?.id}-${durum.eylem?.id}-${ad}`;
   if (deger === undefined) return localStorage.getItem(k) || "";
-  if (deger === "" || deger === false) localStorage.removeItem(k);
-  else localStorage.setItem(k, deger === true ? "1" : deger);
+  if (deger === null || deger === "") localStorage.removeItem(k);
+  else localStorage.setItem(k, deger === true ? "1" : deger === false ? "0" : deger);
 }
 
 function formDegerleri() {
@@ -335,13 +430,34 @@ $("#calistir").addEventListener("click", calistir);
 
 async function calistir() {
   if (!durum.eylem) return;
+  const d = durum.secili;
+  if (!d.kurulu) {
+    if (d.kurulum_var) return kurulumBaslat(d);
+    return bildir("Bu araç kurulu değil.", true);
+  }
   const govde = istekGovdesi();
   try {
     const v = await api("/api/calistir", govde);
     for (const [ad, deger] of Object.entries(govde.alanlar)) alanBellek(ad, deger);
     isEkle(v.is, true);
-    if (durum.eylem.tip === "etkilesimli") $("#girdi").focus();
+    if (durum.eylem.tip === "senaryo") bildir("Çalıştı. Aracın soruları formdaki değerlerle otomatik yanıtlanıyor.");
+    if (durum.eylem.tip === "etkilesimli" || d.hizli_tuslar?.length) {
+      bildir(d.hizli_tuslar?.length ? "Başladı. Menü seçimleri için terminalin üstündeki düğmeleri kullan." :
+        "Başladı. Aracın sorularını alttaki satıra yazıp Enter'a bas.");
+      $("#girdi").focus();
+    }
+    if (innerWidth < 860) $("#terminal").scrollIntoView({ behavior: "smooth" });
   } catch (e) { bildir(e.message, true); }
+}
+
+/* aktif işin aracına ait hızlı menü düğmeleri */
+function hizliTuslariCiz() {
+  const kutu = $("#hizli-tuslar");
+  const k = durum.isler.get(durum.aktifIs);
+  const arac = k && durum.araclar.find((a) => a.id === k.ozet.arac);
+  const tuslar = (k && k.ozet.kod == null && arac?.hizli_tuslar) || [];
+  doldur(kutu, tuslar.map((t) => el("button", { text: t.etiket, title: "Gönder: " + JSON.stringify(t.gonder), onclick: () => aktifeYaz(t.gonder) })));
+  kutu.classList.toggle("gizli", !tuslar.length);
 }
 
 async function kurulumBaslat(d) {
@@ -380,8 +496,10 @@ async function bilgiGoster(id, hazir) {
       el("div", { class: "arac-ikon", style: `--vurgu:${kb.renk}`, text: aracIkon(d) }),
       el("div", {}, el("h2", { text: d.ad }), (() => { const r = el("div", { class: "rozetler" }); rozetCiz(r, d); return r; })())),
     el("p", { text: b.ozet || "" }),
+    d.calismaz ? el("div", { class: "calismaz-kutu" }, el("b", { text: "⛔ Termux'ta çalışmaz" }), d.calismaz) : null,
     b.ne_yapar ? bolum("Ne yapar?", el("p", { text: b.ne_yapar })) : null,
-    b.nasil ? bolum("Nasıl kullanılır?", el("p", { text: b.nasil })) : null,
+    d.kullanim?.length ? bolum("Adım adım kullanım", el("ol", { class: "adimlar" }, d.kullanim.map((s) => el("li", { text: s })))) : null,
+    b.nasil ? bolum("Dikkat edilecekler", el("p", { text: b.nasil })) : null,
     d.eylemler.length ? bolum("Bu panelde neler yapabilirsin?",
       el("ul", { class: "eylem-liste" }, ...d.eylemler.map((e) =>
         el("li", {}, el("b", { text: e.etiket }), e.aciklama ? " — " + e.aciklama : "")))) : null,
@@ -569,6 +687,7 @@ function isSekmeleriCiz() {
     }, el("span", { class: "nokta" }), o.baslik));
   }
   $("#is-sayisi").textContent = calisan;
+  hizliTuslariCiz();
 }
 
 async function aktifeYaz(metin) {

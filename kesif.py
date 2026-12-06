@@ -19,6 +19,8 @@ ATLA = {
 }
 YARDIM_BAYRAKLARI = {"-h", "--help", "-help", "-?", "--version", "-version", "-V"}
 SAYI_METAVAR = {"int", "n", "num", "number", "integer", "float", "uint", "count", "port"}
+BAYRAK_METAVAR = {"bool", "boolean"}
+KOK = os.path.dirname(os.path.abspath(__file__))
 
 _kilit = threading.Lock()
 _yardim_onbellek = {}
@@ -44,6 +46,9 @@ def araclari_listele(kayit):
         konum = a.get("konum", {})
         if "yol" in konum:
             bilinen_dizinler.add(os.path.normcase(os.path.realpath(genislet(konum["yol"]))))
+        # Termux'ta çalışmayan araçlar yalnızca klasörleri varsa (kullanıcı klonladıysa) görünür
+        if a.get("calismaz") and not os.path.isdir(genislet(konum.get("yol", ""))):
+            continue
         araclar.append(durum_ekle(a))
     if os.path.isdir(ARAC_DIZIN):
         for ad in sorted(os.listdir(ARAC_DIZIN)):
@@ -74,6 +79,11 @@ def durum_ekle(a):
     a["kurulu"] = False
     a["giris"] = None
     a["calisma_dizini"] = EV
+    if tur == "yerlesik":
+        betik = os.path.join(KOK, "yardimcilar", konum["betik"])
+        a["kurulu"] = os.path.isfile(betik) and all(_python_modulu_var(m) for m in konum.get("moduller", []))
+        a["giris"] = yorumlayici(betik)
+        return a
     if tur == "kabuk":
         a["kurulu"] = True
         a["giris"] = [os.environ.get("SHELL") or shutil.which("bash") or "sh"]
@@ -91,11 +101,21 @@ def durum_ekle(a):
             a["kurulu"] = True
             a["calisma_dizini"] = dizin
             if tur == "dizin":
-                if konum.get("giris"):
+                if konum.get("giris_argv"):
+                    a["giris"] = list(konum["giris_argv"])
+                elif konum.get("giris"):
                     a["giris"] = yorumlayici(os.path.join(dizin, konum["giris"]))
                 else:
                     a["giris"] = giris_bul(dizin, a.get("ad", ""))
     return a
+
+
+def _python_modulu_var(ad):
+    import importlib.util
+    try:
+        return importlib.util.find_spec(ad) is not None
+    except (ImportError, ValueError):
+        return False
 
 
 def _go_bin(ad):
@@ -281,8 +301,10 @@ def _secenek_satiri(govde):
     }
     if secenekler:
         alan.update(tur="secim", secenekler=secenekler)
+    elif metavarlar and metavarlar[0].lower() in BAYRAK_METAVAR:
+        alan["tur"] = "bayrak"
     elif metavarlar:
-        mv = metavarlar[0]
+        mv = metavarlar[0].replace("[]", "")
         alan["metavar"] = mv
         alan["tur"] = "sayi" if mv.lower() in SAYI_METAVAR else "metin"
     else:

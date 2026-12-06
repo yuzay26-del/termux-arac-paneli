@@ -12,7 +12,43 @@ Termux ile tarayıcı arasında bir köprü. Telefondaki güvenlik/OSINT araçla
 - **Kur/Güncelle.** Kurulu olmayan araçlar tek düğmeyle `git clone` + `pip install -r requirements.txt` (ya da `pkg`/`go install`) ile kurulur.
 - **Otomatik keşif.** `~/araclar` içine klonlanan ama kayıtta olmayan depolar da menüde "Keşfedilen" olarak çıkar.
 
-Bağımlılık yok: yalnızca Python standart kütüphanesi.
+- **Adım adım kullanım.** Her araç sayfasında «Nasıl kullanılır?» adımları, «Ne yapmak istiyorsun?» eylem kartları ve
+  «✎ Örneği doldur» düğmesi var. Soru soran araçlarda (WebSift) panel yanıtları formdan alıp sırayla yazar; menülü araçlarda
+  (H.I.V.E, Metasploit) terminalin üstünde hazır menü düğmeleri çıkar.
+- **Tek düğmeyle kurulum.** Ana sayfadaki «Tüm araçları kur» düğmesi `araclar-kur.sh`'yi çalıştırır.
+
+Panelin kendisi için bağımlılık yok: yalnızca Python standart kütüphanesi.
+
+## Araçlar
+
+| Araç | Ne işe yarar | Termux |
+|---|---|---|
+| Termux Terminali | Tarayıcıdan bash | ✔ |
+| Sherlock | Kullanıcı adını 400+ sitede arar | ✔ |
+| User Scanner | Kullanıcı adı / e-posta, 2700+ platform | ✔ (curl_cffi derlenemezse kısmi) |
+| Telefon bilgisi | Numaranın ülke/hat türü/operatörü (çevrimdışı) | ✔ yerleşik |
+| WebSift | Siteden e-posta, telefon, bağlantı çıkarır | ✔ |
+| H.I.V.E | Çok modüllü OSINT menüsü | ✔ sahte root ile (MAC değiştirme hariç) |
+| xsubfind3r / xurlfind3r / xcrawl3r | Alt alan adı, URL keşfi, site gezme | ✔ |
+| Nmap | Ağ ve port tarama | ✔ (SYN/UDP/OS tespiti root ister) |
+| TrafficWatch | PCAP dosyası analizi | ✔ |
+| XSS Vibes | XSS testi | ✔ |
+| AutoPentestX | Otomatik tarama + PDF rapor | ⚠ tam tarama gerçek root ister |
+| Tor | Tor istemcisi, IP kontrolü, torsocks | ✔ yerleşik |
+| Metasploit | Sızma testi çerçevesi | ⚠ Termux deposunda olmayabilir (`--metasploit`) |
+| Ethical Hacking Tools (Python) | Betik koleksiyonu | ✔ (betiğe göre) |
+| One-Liner OSINT, Ethical Hacking Tools listesi | Belgeler | ✔ |
+
+**Kurulmayanlar** (klasörleri varsa panelde «Çalışmayanlar» altında nedeniyle görünür):
+NetProbe (ham ARP, gerçek root), GhostRoute ve IPGhost (sudo/iptables/systemd — yerine «Tor»), Deluder (Frida + root),
+Neutron ve ToolHunt (PyTorch, çok RAM), osint-X (gizlenmiş kod — yerine «Telefon bilgisi»), Webspoilt (DDoS özelliği içeriyor).
+
+Hepsini kurmak için panelde ana sayfadaki düğme ya da:
+
+```bash
+bash ~/arac-paneli/araclar-kur.sh             # Metasploit hariç
+bash ~/arac-paneli/araclar-kur.sh --metasploit
+```
 
 ## Kurulum (Termux)
 

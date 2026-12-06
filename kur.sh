@@ -17,7 +17,8 @@ if [ "$KAYNAK" != "$HEDEF" ]; then
     cp "$HEDEF/araclar.json" "$HEDEF/araclar.json.yedek"
     echo "      eski araclar.json -> araclar.json.yedek"
   fi
-  cp -r "$KAYNAK/panel.py" "$KAYNAK/kesif.py" "$KAYNAK/araclar.json" "$KAYNAK/web" "$HEDEF/"
+  cp -r "$KAYNAK/panel.py" "$KAYNAK/kesif.py" "$KAYNAK/araclar.json" "$KAYNAK/araclar-kur.sh" \
+        "$KAYNAK/web" "$KAYNAK/yardimcilar" "$HEDEF/"
 fi
 
 echo "[3/4] 'panel' komutu"

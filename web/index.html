@@ -17,8 +17,10 @@
 
 <div class="duzen">
   <aside id="menu" class="menu" aria-label="Araçlar">
+    <div id="ana-sayfa" class="menu-oge ana"><span class="ikon">🏠</span><span class="ad">Ana sayfa · Hızlı başlangıç</span></div>
     <div id="menu-liste"></div>
     <div class="menu-alt">
+      <button id="menu-kur" class="metin-dugme">⬇ Tüm araçları kur</button>
       <button id="yenile" class="metin-dugme">↻ Listeyi yenile</button>
       <div id="sunucu-bilgi" class="soluk"></div>
     </div>
@@ -27,10 +29,24 @@
 
   <main id="icerik">
     <section id="karsilama" class="karsilama">
-      <h1>Termux ↔ Tarayıcı köprüsü</h1>
-      <p>Soldaki menüden bir araç seç. Arayüz o araca göre şekillenir: kayıttaki hazır eylemler ve aracın kendi
-        <code>--help</code> çıktısından üretilen seçenekler form olarak gelir. Her aracın yanındaki
-        <b class="i-rozet">i</b> düğmesi ne yaptığını, nasıl kullanılacağını ve neye ihtiyaç duyduğunu gösterir.</p>
+      <h1>Termux Araç Paneli</h1>
+      <div class="kart baslangic">
+        <h3>🚀 Hızlı başlangıç</h3>
+        <ol class="adimlar">
+          <li><b>Araçları kur.</b> Aşağıdaki düğme Termux'ta çalışan tüm araçları ek paketleriyle kurar (ilk seferde 10-30 dk sürebilir).
+            İlerleme alttaki terminalde görünür.</li>
+          <li><b>Bir araç seç.</b> Aşağıdaki kartlardan ya da ☰ menüden. Yeşil nokta = kurulu.</li>
+          <li><b>Ne yapmak istediğini seç.</b> Araç sayfasındaki kartlardan birine dokun (ör. «Kullanıcı adı ara»).</li>
+          <li><b>Formu doldur, ▶ Çalıştır'a bas.</b> Emin değilsen «✎ Örneği doldur»a bas. Sonuç alttaki terminalde akar.</li>
+          <li><b>Araç soru sorarsa</b> terminalin altındaki satıra yanıtı yazıp Enter'a bas; menülü araçlarda hazır düğmeler çıkar.</li>
+        </ol>
+        <div class="kur-satir">
+          <button id="hepsini-kur" class="ana-dugme">⬇ Tüm araçları kur / güncelle</button>
+          <label class="soluk kucuk-yazi"><input type="checkbox" id="msf-dahil"> Metasploit'i de dene (~1 GB)</label>
+        </div>
+      </div>
+      <h3 class="bolum-baslik">Araçlar</h3>
+      <div id="arac-kartlari" class="arac-kartlari"></div>
       <p class="uyari-kutu">Bu araçları yalnızca kendi cihaz ve ağlarında ya da yazılı izin aldığın sistemlerde kullan.</p>
     </section>
 
@@ -50,14 +66,21 @@
       </div>
 
       <div id="arac-uyari" class="uyari-kutu gizli"></div>
+      <div id="calismaz-kutu" class="calismaz-kutu gizli"></div>
+
+      <details id="kullanim" class="kart kullanim" open>
+        <summary>📖 Nasıl kullanılır?</summary>
+        <ol id="kullanim-adimlar" class="adimlar"></ol>
+      </details>
 
       <div id="betik-secim" class="alan gizli">
         <label for="betik">Betik <span class="soluk">(koleksiyon)</span></label>
         <select id="betik"></select>
       </div>
 
-      <nav id="sekmeler" class="sekmeler"></nav>
-      <p id="eylem-aciklama" class="soluk"></p>
+      <h3 id="eylem-baslik" class="bolum-baslik">Ne yapmak istiyorsun?</h3>
+      <nav id="sekmeler" class="eylem-kartlari"></nav>
+      <p id="eylem-aciklama" class="eylem-aciklama"></p>
       <form id="form" class="form" autocomplete="off"></form>
 
       <div id="calistir-kutu" class="calistir-kutu">
@@ -72,7 +95,11 @@
               gerçek root gerektiren işler (MAC değiştirme, ham soket) yine çalışmaz.<b id="proot-eksik" class="gizli"> Önce Termux'ta: pkg install proot</b></span></span>
         </label>
         <div class="onizleme"><span class="soluk">Komut:</span> <code id="onizleme"></code></div>
-        <button id="calistir" class="ana-dugme">▶ Çalıştır</button>
+        <div class="dugme-satir">
+          <button id="calistir" class="ana-dugme">▶ Çalıştır</button>
+          <button id="ornek-doldur" class="metin-dugme gizli">✎ Örneği doldur</button>
+          <button id="form-temizle" class="metin-dugme">Formu temizle</button>
+        </div>
       </div>
 
       <pre id="belge" class="belge gizli"></pre>
@@ -85,7 +112,8 @@
           <button id="t-buyut" class="ikon-dugme" title="Büyüt/küçült">⤢</button>
         </div>
       </div>
-      <div id="ekranlar" class="ekranlar"><div class="bos soluk">Henüz çalışan bir iş yok.</div></div>
+      <div id="ekranlar" class="ekranlar"><div class="bos soluk">Henüz çalışan bir iş yok. Bir araç seçip ▶ Çalıştır'a bas; çıktı burada görünecek.</div></div>
+      <div id="hizli-tuslar" class="hizli-tuslar gizli"></div>
       <div class="tuslar">
         <button data-tus="&#9;">Tab</button>
         <button data-tus="&#27;[A">↑</button>

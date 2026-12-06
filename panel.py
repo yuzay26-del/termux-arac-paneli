@@ -59,6 +59,7 @@ class Is:
         self.kosul = threading.Condition()
         self.proc = None
         self.master = None
+        self.son_cikti = time.time()
 
     def ozet(self):
         return {"id": self.id, "arac": self.arac, "baslik": self.baslik,
@@ -119,6 +120,7 @@ class Is:
     def _ekle(self, metin):
         if not metin:
             return
+        self.son_cikti = time.time()
         with self.kosul:
             self.parcalar.append(metin)
             if len(self.parcalar) > 6000:
@@ -151,6 +153,20 @@ class Is:
         except OSError:
             pass
 
+    def senaryo(self, girdiler, sessizlik=0.9):
+        """Soru soran araçlara yanıtları sırayla yazar: araç bir süre sessiz kalınca
+        (yani giriş beklerken) sıradaki yanıtı gönderir."""
+        def calis():
+            for g in girdiler:
+                while self.kod is None and time.time() - self.son_cikti < sessizlik:
+                    time.sleep(0.15)
+                if self.kod is not None:
+                    return
+                self.yaz(g + "\r")
+                self.son_cikti = time.time()
+                time.sleep(0.4)
+        threading.Thread(target=calis, daemon=True).start()
+
     def durdur(self):
         if self.kod is not None or not self.proc:
             return
@@ -167,7 +183,7 @@ class Is:
             pass
 
 
-def is_baslat(arac_id, baslik, argv, cwd):
+def is_baslat(arac_id, baslik, argv, cwd, girdiler=None):
     is_ = Is(arac_id, baslik, argv, cwd)
     with ISLER_KILIT:
         bitenler = [i for i in ISLER.values() if i.kod is not None]
@@ -175,6 +191,8 @@ def is_baslat(arac_id, baslik, argv, cwd):
             ISLER.pop(eski.id, None)
         ISLER[is_.id] = is_
     is_.baslat()
+    if girdiler:
+        is_.senaryo(girdiler)
     return is_
 
 
@@ -199,7 +217,7 @@ def arac_detay(a, betik=None, yenile=False):
     """Aracın eylemlerini (form şemalarını) üretir — arayüz bunlara göre şekillenir."""
     d = {k: v for k, v in a.items() if k not in ("eylemler", "kur")}
     d["eylemler"] = []
-    d["kurulum_var"] = bool(a.get("kur") or a.get("kaynak"))
+    d["kurulum_var"] = bool(a.get("kur") or a.get("kaynak")) and not a.get("calismaz")
     d["readme"] = kesif.readme_oku(a.get("dizin")) if a.get("dizin") else ""
     d["yardim_ham"] = ""
     d["proot_var"] = bool(shutil.which("proot"))
@@ -211,8 +229,13 @@ def arac_detay(a, betik=None, yenile=False):
             giris = kesif.yorumlayici(kesif.guvenli_alt_yol(a["dizin"], betik))
             d["secili_betik"] = betik
 
+    if a.get("calismaz"):
+        d["giris_metni"] = ""
+        return d
     if not a["kurulu"]:
         d["giris_metni"] = ""
+        for e in a.get("eylemler", []):
+            d["eylemler"].append(dict(e, tip=e.get("tip", "sablon"), alanlar=e.get("alanlar", [])))
         return d
     d["giris_metni"] = shlex.join(giris) if giris else ""
 
@@ -227,7 +250,8 @@ def arac_detay(a, betik=None, yenile=False):
         return d
 
     for e in a.get("eylemler", []):
-        e = dict(e, tip="sablon")
+        e = dict(e)
+        e.setdefault("tip", "sablon")
         e.setdefault("alanlar", [])
         d["eylemler"].append(e)
 
@@ -241,10 +265,11 @@ def arac_detay(a, betik=None, yenile=False):
                 "alanlar": y["alanlar"],
             })
 
-    d["eylemler"].append({"id": "etkilesimli", "tip": "etkilesimli", "etiket": "Etkileşimli",
-                          "aciklama": "Aracı argümansız (ya da ek argümanla) başlatır; menülü araçlar için. "
-                                      "Alttaki giriş satırından yanıt verebilirsin.",
-                          "alanlar": []})
+    if not any(e["tip"] == "etkilesimli" for e in d["eylemler"]):
+        d["eylemler"].append({"id": "etkilesimli", "tip": "etkilesimli", "etiket": "Etkileşimli",
+                              "aciklama": "Aracı argümansız (ya da ek argümanla) başlatır; soru soran/menülü araçlar için. "
+                                          "Soruları terminalin altındaki giriş satırından yanıtla.",
+                              "alanlar": []})
     return d
 
 
@@ -273,6 +298,13 @@ def deger_dogrula(alan, ham):
     return ham
 
 
+def _yer_doldur(metin, temiz):
+    def degis(m):
+        v = temiz.get(m.group(1))
+        return "" if v is None or v is False else ("" if v is True else v)
+    return re.sub(r"\{([\w-]+)\}", degis, metin)
+
+
 def komut_kur(d, eylem_id, degerler, ek=""):
     eylem = next((e for e in d["eylemler"] if e["id"] == eylem_id), None)
     if not eylem:
@@ -281,7 +313,8 @@ def komut_kur(d, eylem_id, degerler, ek=""):
     alanlar = {a["ad"]: a for a in eylem.get("alanlar", [])}
     temiz = {ad: deger_dogrula(a, degerler.get(ad)) for ad, a in alanlar.items()}
 
-    if eylem["tip"] == "sablon":
+    girdiler = []
+    if eylem["tip"] in ("sablon", "senaryo"):
         argv = []
         for parca in eylem["komut"]:
             if parca == "{giris}":
@@ -294,7 +327,14 @@ def komut_kur(d, eylem_id, degerler, ek=""):
                     continue
                 if parca.get("onek"):
                     argv.append(parca["onek"])
-                if v is not True:
+                if v is True:
+                    continue
+                if parca.get("bol"):
+                    try:
+                        argv.extend(shlex.split(v))
+                    except ValueError as e:
+                        raise ValueError("'%s' alanında tırnak hatası: %s" % (parca["alan"], e))
+                else:
                     argv.append(v)
     elif eylem["tip"] == "otomatik":
         argv = list(giris)
@@ -314,23 +354,45 @@ def komut_kur(d, eylem_id, degerler, ek=""):
         argv.extend(shlex.split(ek))
     if not argv:
         raise ValueError("Komut oluşturulamadı")
+    for g in eylem.get("girdiler", []):
+        if isinstance(g, str):
+            girdiler.append(_yer_doldur(g, temiz))
+        else:
+            v = temiz.get(g["alan"])
+            if "evet" in g:
+                girdiler.append(g["evet"] if v else g.get("hayir", ""))
+            else:
+                girdiler.append("" if v in (None, False) else str(v))
+    eylem = dict(eylem, girdiler_hazir=girdiler)
     return argv, eylem
+
+
+def hepsini_kur_komutu(secenekler):
+    argv = ["bash", os.path.join(KOK, "araclar-kur.sh")]
+    if secenekler.get("metasploit"):
+        argv.append("--metasploit")
+    return argv
 
 
 def kurulum_komutu(a):
     if a.get("kur"):
         return list(a["kur"]), kesif.EV
     if a.get("kaynak") and a.get("dizin"):
+        # kur_pip tanımlıysa yalnızca o paketler kurulur (bazı depoların requirements.txt'si
+        # Termux'ta kurulamayan ya da gereksiz paketler içeriyor); yoksa requirements.txt denenir.
         betik = (
             'set -e\n'
-            'if [ -d "$2/.git" ]; then echo "Güncelleniyor: $2"; git -C "$2" pull --ff-only\n'
-            'else mkdir -p "$(dirname "$2")"; git clone --depth 1 "$1" "$2"; fi\n'
-            'cd "$2"\n'
-            'if [ -f requirements.txt ]; then pip install -r requirements.txt; fi\n'
+            'url="$1"; hedef="$2"; shift 2\n'
+            'if [ -d "$hedef/.git" ]; then echo "Güncelleniyor: $hedef"; git -C "$hedef" pull --ff-only\n'
+            'else mkdir -p "$(dirname "$hedef")"; git clone --depth 1 "$url" "$hedef"; fi\n'
+            'cd "$hedef"\n'
+            'pipk() { pip install --upgrade "$@" || pip install --upgrade --break-system-packages "$@"; }\n'
+            'if [ "$#" -gt 0 ]; then pipk "$@"\n'
+            'elif [ -f requirements.txt ]; then pipk -r requirements.txt || echo "Uyarı: bazı paketler kurulamadı."; fi\n'
             'echo "Tamam."\n'
         )
         url = "https://github.com/%s.git" % a["kaynak"]
-        return ["bash", "-c", betik, "kur", url, a["dizin"]], kesif.EV
+        return ["bash", "-c", betik, "kur", url, a["dizin"]] + list(a.get("kur_pip", [])), kesif.EV
     raise ValueError("Bu araç için kurulum tanımı yok")
 
 
@@ -395,6 +457,7 @@ class Isleyici(BaseHTTPRequestHandler):
                     "id": a["id"], "ad": a.get("ad", a["id"]), "kategori": a.get("kategori", "Diğer"),
                     "ikon": a.get("ikon"), "tur": a["tur"], "kurulu": a["kurulu"],
                     "ozet": a.get("bilgi", {}).get("ozet", ""), "otomatik": a.get("otomatik", False),
+                    "calismaz": a.get("calismaz"), "hizli_tuslar": a.get("hizli_tuslar", []),
                 } for a in araclar()]
                 return self._json({"araclar": liste, "kategoriler": kategoriler(),
                                    "pty": PTY_VAR, "arac_dizini": kesif.ARAC_DIZIN})
@@ -430,8 +493,13 @@ class Isleyici(BaseHTTPRequestHandler):
                     argv = ["proot", "-0"] + argv
                 if u.path == "/api/onizle":
                     return self._json({"komut": shlex.join(argv)})
+                if not a["kurulu"]:
+                    raise ValueError("%s kurulu değil. Önce «Kur» düğmesine bas." % a.get("ad", a["id"]))
                 baslik = "%s · %s" % (a.get("ad", a["id"]), eylem.get("etiket", eylem["id"]))
-                is_ = is_baslat(a["id"], baslik, argv, a["calisma_dizini"])
+                is_ = is_baslat(a["id"], baslik, argv, a["calisma_dizini"], eylem.get("girdiler_hazir"))
+                return self._json({"is": is_.ozet()})
+            if u.path == "/api/kur-hepsi":
+                is_ = is_baslat("kurulum", "Tüm araçların kurulumu", hepsini_kur_komutu(g), kesif.EV)
                 return self._json({"is": is_.ozet()})
             if u.path == "/api/kur":
                 a = arac_bul(g["id"])

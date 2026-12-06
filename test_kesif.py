@@ -68,7 +68,13 @@ class Ayristirici(unittest.TestCase):
         a = self.ad(kesif.yardim_coz(PFLAG))
         self.assertEqual(a["--domain"]["tur"], "metin")
         self.assertEqual(a["--output"]["etiket"], "-o / --output")
-        self.assertIn("--include-subdomains", a)
+        self.assertEqual(a["--include-subdomains"]["tur"], "bayrak")
+        self.assertEqual(a["--silent"]["tur"], "bayrak")
+
+    def test_dizi_metavar(self):
+        a = self.ad(kesif.yardim_coz("FLAGS:\n -d, --domain string[]     hedef\n"))
+        self.assertEqual(a["--domain"]["tur"], "metin")
+        self.assertEqual(a["--domain"]["metavar"], "string")
 
     def test_ansi_temizlenir(self):
         a = self.ad(kesif.yardim_coz("options:\n  \x1b[1m--renkli\x1b[0m   açıklama\n"))
@@ -96,6 +102,35 @@ class KomutKur(unittest.TestCase):
         self.assertEqual(argv, ["python", "/x/arac.py", "-T4", "-sV", "1.2.3.4"])
         argv, _ = panel.komut_kur(self.detay(), "s", {"h": "1.2.3.4", "v": False}, ek="--reason")
         self.assertEqual(argv, ["python", "/x/arac.py", "-T4", "1.2.3.4", "--reason"])
+
+    def test_bol_ve_senaryo(self):
+        d = {"giris_metni": "bash /x/websift.sh", "eylemler": [
+            {"id": "s", "tip": "senaryo", "komut": ["{giris}"],
+             "alanlar": [{"ad": "url", "tur": "metin", "zorunlu": True}, {"ad": "e", "tur": "bayrak"}],
+             "girdiler": ["{url}", {"alan": "e", "evet": "y", "hayir": "n"}]},
+            {"id": "t", "tip": "sablon", "komut": ["torsocks", {"alan": "k", "bol": True}],
+             "alanlar": [{"ad": "k", "tur": "metin", "zorunlu": True}]},
+        ]}
+        argv, e = panel.komut_kur(d, "s", {"url": "https://a.com", "e": False})
+        self.assertEqual(argv, ["bash", "/x/websift.sh"])
+        self.assertEqual(e["girdiler_hazir"], ["https://a.com", "n"])
+        argv, _ = panel.komut_kur(d, "t", {"k": "curl -s 'https://a b'"})
+        self.assertEqual(argv, ["torsocks", "curl", "-s", "https://a b"])
+
+    def test_kayit_gecerli(self):
+        """araclar.json'daki her şablon, alanlarına göre komut üretebilmeli."""
+        kayit = kesif.kayit_yukle(panel.KAYIT)
+        for a in kayit["araclar"]:
+            for e in a.get("eylemler", []):
+                if e.get("tip", "sablon") not in ("sablon", "senaryo"):
+                    continue
+                d = {"giris_metni": "arac", "eylemler": [dict(e, tip=e.get("tip", "sablon"))]}
+                ornek = dict(e.get("ornek", {}))
+                for al in e.get("alanlar", []):
+                    if al.get("zorunlu") and al["ad"] not in ornek:
+                        ornek[al["ad"]] = al.get("varsayilan") or (al.get("secenekler") or ["x"])[0]
+                argv, _ = panel.komut_kur(d, e["id"], ornek)
+                self.assertTrue(argv, "%s/%s" % (a["id"], e["id"]))
 
     def test_dogrulama(self):
         with self.assertRaises(ValueError):
