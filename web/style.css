@@ -238,3 +238,5 @@ body.kip-belge .terminal { height: 160px; min-height: 160px; }
   .eylem-kartlari, .arac-kartlari { grid-template-columns: 1fr 1fr; }
   .dugme-satir .ana-dugme { flex: 1 1 100%; }
 }
+.yerine-kutu { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #e2e8f0; }
+.yerine-not { margin: 8px 0; padding: 8px 12px; border-left: 3px solid #34d399; background: #0b1f17; color: #a7f3d0; border-radius: 4px; }

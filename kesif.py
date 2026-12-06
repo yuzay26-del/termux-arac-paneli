@@ -81,7 +81,8 @@ def durum_ekle(a):
     a["calisma_dizini"] = EV
     if tur == "yerlesik":
         betik = os.path.join(KOK, "yardimcilar", konum["betik"])
-        a["kurulu"] = os.path.isfile(betik) and all(_python_modulu_var(m) for m in konum.get("moduller", []))
+        a["kurulu"] = (os.path.isfile(betik) and all(_python_modulu_var(m) for m in konum.get("moduller", []))
+                       and all(shutil.which(p) for p in konum.get("programlar", [])))
         a["giris"] = yorumlayici(betik)
         return a
     if tur == "kabuk":

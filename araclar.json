@@ -1,26 +1,82 @@
 {
   "kategoriler": {
-    "Terminal":      { "renk": "#a3e635", "ikon": "⌨️", "aciklama": "Doğrudan Termux kabuğu" },
-    "OSINT":         { "renk": "#22d3ee", "ikon": "🔎", "aciklama": "Açık kaynaklardan bilgi toplama" },
-    "Keşif":         { "renk": "#60a5fa", "ikon": "🛰️", "aciklama": "Alan adı, alt alan adı ve URL keşfi" },
-    "Ağ":            { "renk": "#f59e0b", "ikon": "📡", "aciklama": "Ağ tarama ve trafik analizi" },
-    "Web":           { "renk": "#f472b6", "ikon": "🕸️", "aciklama": "Web uygulaması testleri" },
-    "Tarama":        { "renk": "#ef4444", "ikon": "🛡️", "aciklama": "Zafiyet tarama ve sızma testi çerçeveleri" },
-    "Gizlilik":      { "renk": "#a78bfa", "ikon": "🧅", "aciklama": "Tor ile anonim bağlantı" },
-    "Koleksiyon":    { "renk": "#fb923c", "ikon": "🧰", "aciklama": "Birden çok betik içeren depolar" },
-    "Belge":         { "renk": "#94a3b8", "ikon": "📚", "aciklama": "Kopya kâğıtları ve listeler" },
-    "Keşfedilen":    { "renk": "#cbd5e1", "ikon": "🧩", "aciklama": "Araç klasöründe bulunan, kayıtta olmayan depolar" },
-    "Çalışmayanlar": { "renk": "#64748b", "ikon": "⛔", "aciklama": "Klasörde var ama Termux'ta çalışmayan araçlar" }
+    "Terminal": {
+      "renk": "#a3e635",
+      "ikon": "⌨️",
+      "aciklama": "Doğrudan Termux kabuğu"
+    },
+    "OSINT": {
+      "renk": "#22d3ee",
+      "ikon": "🔎",
+      "aciklama": "Açık kaynaklardan bilgi toplama"
+    },
+    "Keşif": {
+      "renk": "#60a5fa",
+      "ikon": "🛰️",
+      "aciklama": "Alan adı, alt alan adı ve URL keşfi"
+    },
+    "Ağ": {
+      "renk": "#f59e0b",
+      "ikon": "📡",
+      "aciklama": "Ağ tarama ve trafik analizi"
+    },
+    "Web": {
+      "renk": "#f472b6",
+      "ikon": "🕸️",
+      "aciklama": "Web uygulaması testleri"
+    },
+    "Tarama": {
+      "renk": "#ef4444",
+      "ikon": "🛡️",
+      "aciklama": "Zafiyet tarama ve sızma testi çerçeveleri"
+    },
+    "Gizlilik": {
+      "renk": "#a78bfa",
+      "ikon": "🧅",
+      "aciklama": "Tor ile anonim bağlantı ve IP değiştirme"
+    },
+    "Koleksiyon": {
+      "renk": "#fb923c",
+      "ikon": "🧰",
+      "aciklama": "Birden çok betik içeren depolar"
+    },
+    "Belge": {
+      "renk": "#94a3b8",
+      "ikon": "📚",
+      "aciklama": "Kopya kâğıtları ve listeler"
+    },
+    "Keşfedilen": {
+      "renk": "#cbd5e1",
+      "ikon": "🧩",
+      "aciklama": "Araç klasöründe bulunan, kayıtta olmayan depolar"
+    },
+    "Çalışmayanlar": {
+      "renk": "#64748b",
+      "ikon": "⛔",
+      "aciklama": "Klasörde var ama Termux'ta çalışmayan araçlar"
+    },
+    "Yardımcı": {
+      "renk": "#34d399",
+      "ikon": "🤖",
+      "aciklama": "Yapay zekâ asistanı ve araç bulucu"
+    }
   },
-
   "araclar": [
     {
-      "id": "terminal", "ad": "Termux Terminali", "kategori": "Terminal",
-      "konum": { "tur": "kabuk" },
+      "id": "terminal",
+      "ad": "Termux Terminali",
+      "kategori": "Terminal",
+      "konum": {
+        "tur": "kabuk"
+      },
       "bilgi": {
         "ozet": "Termux kabuğunu tarayıcıdan kullan.",
         "ne_yapar": "Telefondaki Termux ortamında gerçek bir bash oturumu açar. Yazdığın her satır doğrudan kabuğa gider, çıktı canlı gelir.",
-        "gereksinim": ["Yok"], "root": false, "internet": false
+        "gereksinim": [
+          "Yok"
+        ],
+        "root": false,
+        "internet": false
       },
       "kullanim": [
         "Araç seçilince oturum kendiliğinden açılır.",
@@ -29,17 +85,30 @@
         "Oturumu kapatmak için exit yaz ya da ✕ Kapat'a bas."
       ]
     },
-
     {
-      "id": "sherlock", "ad": "Sherlock", "kategori": "OSINT",
-      "konum": { "tur": "komut", "ad": "sherlock" },
-      "kur": ["pip", "install", "--upgrade", "sherlock-project"],
+      "id": "sherlock",
+      "ad": "Sherlock",
+      "kategori": "OSINT",
+      "konum": {
+        "tur": "komut",
+        "ad": "sherlock"
+      },
+      "kur": [
+        "pip",
+        "install",
+        "--upgrade",
+        "sherlock-project"
+      ],
       "kaynak_depo": "sherlock-project/sherlock",
       "bilgi": {
         "ozet": "Bir kullanıcı adının 400'den fazla sitede kayıtlı olup olmadığını bulur.",
         "ne_yapar": "Verilen kullanıcı adıyla sosyal ağ, forum ve diğer sitelerde profil sayfası olup olmadığını kontrol eder; bulunan profillerin bağlantılarını listeler ve <kullanıcı>.txt dosyasına yazar.",
         "nasil": "Kendi kullanıcı adlarını nerede kullandığını görmek ya da izinli araştırmalar için kullan.",
-        "gereksinim": ["pip install sherlock-project"], "root": false, "internet": true
+        "gereksinim": [
+          "pip install sherlock-project"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "«Kullanıcı adı ara» kartını seç.",
@@ -48,29 +117,99 @@
         "▶ Çalıştır'a bas. Bulunan profiller yeşil [+] satırlarıyla gelir; sonuç ana klasörde <kullanıcı>.txt olarak kaydedilir."
       ],
       "eylemler": [
-        { "id": "ara", "etiket": "Kullanıcı adı ara", "aciklama": "Tüm sitelerde profil arar, yalnızca bulunanları gösterir.",
-          "ornek": { "kullanici": "kendi_kullanici_adin", "zaman": "15" },
+        {
+          "id": "ara",
+          "etiket": "Kullanıcı adı ara",
+          "aciklama": "Tüm sitelerde profil arar, yalnızca bulunanları gösterir.",
+          "ornek": {
+            "kullanici": "kendi_kullanici_adin",
+            "zaman": "15"
+          },
           "alanlar": [
-            { "ad": "kullanici", "etiket": "Kullanıcı adı", "tur": "metin", "zorunlu": true, "ipucu": "kullanici_adi", "yardim": "Birden çok ad için boşlukla ayır" },
-            { "ad": "site", "etiket": "Yalnızca bu site", "tur": "metin", "ipucu": "Instagram", "yardim": "Boş bırakırsan tüm siteler" },
-            { "ad": "zaman", "etiket": "Zaman aşımı (sn)", "tur": "sayi", "ipucu": "60", "yardim": "Yavaş sitelerde bekleme süresi" },
-            { "ad": "hepsi", "etiket": "Bulunamayanları da göster", "tur": "bayrak" },
-            { "ad": "csv", "etiket": "CSV dosyasına da kaydet", "tur": "bayrak" }
+            {
+              "ad": "kullanici",
+              "etiket": "Kullanıcı adı",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "kullanici_adi",
+              "yardim": "Birden çok ad için boşlukla ayır"
+            },
+            {
+              "ad": "site",
+              "etiket": "Yalnızca bu site",
+              "tur": "metin",
+              "ipucu": "Instagram",
+              "yardim": "Boş bırakırsan tüm siteler"
+            },
+            {
+              "ad": "zaman",
+              "etiket": "Zaman aşımı (sn)",
+              "tur": "sayi",
+              "ipucu": "60",
+              "yardim": "Yavaş sitelerde bekleme süresi"
+            },
+            {
+              "ad": "hepsi",
+              "etiket": "Bulunamayanları da göster",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "csv",
+              "etiket": "CSV dosyasına da kaydet",
+              "tur": "bayrak"
+            }
           ],
-          "komut": ["{giris}", { "alan": "kullanici", "bol": true }, { "alan": "site", "onek": "--site" },
-                    { "alan": "zaman", "onek": "--timeout" }, { "alan": "hepsi", "onek": "--print-all" }, { "alan": "csv", "onek": "--csv" }] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "kullanici",
+              "bol": true
+            },
+            {
+              "alan": "site",
+              "onek": "--site"
+            },
+            {
+              "alan": "zaman",
+              "onek": "--timeout"
+            },
+            {
+              "alan": "hepsi",
+              "onek": "--print-all"
+            },
+            {
+              "alan": "csv",
+              "onek": "--csv"
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "user-scanner", "ad": "User Scanner", "kategori": "OSINT",
-      "konum": { "tur": "komut", "ad": "user-scanner" },
-      "kur": ["pip", "install", "--upgrade", "user-scanner"],
+      "id": "user-scanner",
+      "ad": "User Scanner",
+      "kategori": "OSINT",
+      "konum": {
+        "tur": "komut",
+        "ad": "user-scanner"
+      },
+      "kur": [
+        "pip",
+        "install",
+        "--upgrade",
+        "user-scanner"
+      ],
       "kaynak_depo": "kaifcodec/user-scanner",
       "bilgi": {
         "ozet": "E-posta ve kullanıcı adının 2700'den fazla platformda kayıtlı olup olmadığını tarar.",
         "ne_yapar": "Kullanıcı adı ya da e-posta adresiyle sitelerde hesap olup olmadığını kontrol eder, profil bilgilerini (avatar, biyografi, takipçi sayısı) toplar; JSON, CSV veya PDF rapor üretebilir.",
         "nasil": "Termux'ta curl_cffi kütüphanesi derlenemezse kısmi kurulur; bazı modüller hata verebilir.",
-        "gereksinim": ["pip install user-scanner", "Python 3.10+"], "root": false, "internet": true
+        "gereksinim": [
+          "pip install user-scanner",
+          "Python 3.10+"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "Ne aradığına göre kart seç: kullanıcı adı ya da e-posta.",
@@ -79,49 +218,217 @@
         "Rapor istiyorsan «Rapor dosyası oluştur» kartını kullan; dosya ana klasöre kaydedilir."
       ],
       "eylemler": [
-        { "id": "kullanici", "etiket": "Kullanıcı adı tara", "aciklama": "Kullanıcı adını tüm (ya da seçili) platformlarda arar.",
-          "ornek": { "u": "kendi_kullanici_adin" },
+        {
+          "id": "kullanici",
+          "etiket": "Kullanıcı adı tara",
+          "aciklama": "Kullanıcı adını tüm (ya da seçili) platformlarda arar.",
+          "ornek": {
+            "u": "kendi_kullanici_adin"
+          },
           "alanlar": [
-            { "ad": "u", "etiket": "Kullanıcı adı", "tur": "metin", "zorunlu": true, "ipucu": "kullanici_adi" },
-            { "ad": "c", "etiket": "Kategori", "tur": "metin", "ipucu": "social, dev, gaming…", "yardim": "Boşsa hepsi. Liste için «Modülleri listele»" },
-            { "ad": "m", "etiket": "Modüller", "tur": "metin", "ipucu": "github,instagram", "yardim": "Virgülle ayır" },
-            { "ad": "cross", "etiket": "Çapraz tarama (--cross-scan)", "tur": "bayrak", "yardim": "Bulunan profillerdeki diğer hesaplara da geçer" },
-            { "ad": "v", "etiket": "Ayrıntılı (URL'leri göster)", "tur": "bayrak" }
+            {
+              "ad": "u",
+              "etiket": "Kullanıcı adı",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "kullanici_adi"
+            },
+            {
+              "ad": "c",
+              "etiket": "Kategori",
+              "tur": "metin",
+              "ipucu": "social, dev, gaming…",
+              "yardim": "Boşsa hepsi. Liste için «Modülleri listele»"
+            },
+            {
+              "ad": "m",
+              "etiket": "Modüller",
+              "tur": "metin",
+              "ipucu": "github,instagram",
+              "yardim": "Virgülle ayır"
+            },
+            {
+              "ad": "cross",
+              "etiket": "Çapraz tarama (--cross-scan)",
+              "tur": "bayrak",
+              "yardim": "Bulunan profillerdeki diğer hesaplara da geçer"
+            },
+            {
+              "ad": "v",
+              "etiket": "Ayrıntılı (URL'leri göster)",
+              "tur": "bayrak"
+            }
           ],
-          "komut": ["{giris}", { "alan": "u", "onek": "-u" }, { "alan": "c", "onek": "-c" }, { "alan": "m", "onek": "-m" },
-                    { "alan": "cross", "onek": "--cross-scan" }, { "alan": "v", "onek": "-v" }] },
-        { "id": "eposta", "etiket": "E-posta tara", "aciklama": "E-posta adresinin hangi sitelerde kayıtlı olduğunu kontrol eder.",
-          "ornek": { "e": "kendi@adresin.com" },
+          "komut": [
+            "{giris}",
+            {
+              "alan": "u",
+              "onek": "-u"
+            },
+            {
+              "alan": "c",
+              "onek": "-c"
+            },
+            {
+              "alan": "m",
+              "onek": "-m"
+            },
+            {
+              "alan": "cross",
+              "onek": "--cross-scan"
+            },
+            {
+              "alan": "v",
+              "onek": "-v"
+            }
+          ]
+        },
+        {
+          "id": "eposta",
+          "etiket": "E-posta tara",
+          "aciklama": "E-posta adresinin hangi sitelerde kayıtlı olduğunu kontrol eder.",
+          "ornek": {
+            "e": "kendi@adresin.com"
+          },
           "alanlar": [
-            { "ad": "e", "etiket": "E-posta", "tur": "metin", "zorunlu": true, "ipucu": "ad@ornek.com" },
-            { "ad": "m", "etiket": "Modüller", "tur": "metin", "ipucu": "github", "yardim": "Boşsa hepsi" },
-            { "ad": "cross", "etiket": "Çapraz tarama", "tur": "bayrak" }
+            {
+              "ad": "e",
+              "etiket": "E-posta",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "ad@ornek.com"
+            },
+            {
+              "ad": "m",
+              "etiket": "Modüller",
+              "tur": "metin",
+              "ipucu": "github",
+              "yardim": "Boşsa hepsi"
+            },
+            {
+              "ad": "cross",
+              "etiket": "Çapraz tarama",
+              "tur": "bayrak"
+            }
           ],
-          "komut": ["{giris}", { "alan": "e", "onek": "-e" }, { "alan": "m", "onek": "-m" }, { "alan": "cross", "onek": "--cross-scan" }] },
-        { "id": "rapor", "etiket": "Rapor dosyası oluştur", "aciklama": "Kullanıcı adı taramasını JSON/CSV/PDF dosyasına yazar.",
-          "ornek": { "u": "kendi_kullanici_adin", "f": "json", "o": "rapor.json" },
+          "komut": [
+            "{giris}",
+            {
+              "alan": "e",
+              "onek": "-e"
+            },
+            {
+              "alan": "m",
+              "onek": "-m"
+            },
+            {
+              "alan": "cross",
+              "onek": "--cross-scan"
+            }
+          ]
+        },
+        {
+          "id": "rapor",
+          "etiket": "Rapor dosyası oluştur",
+          "aciklama": "Kullanıcı adı taramasını JSON/CSV/PDF dosyasına yazar.",
+          "ornek": {
+            "u": "kendi_kullanici_adin",
+            "f": "json",
+            "o": "rapor.json"
+          },
           "alanlar": [
-            { "ad": "u", "etiket": "Kullanıcı adı", "tur": "metin", "zorunlu": true },
-            { "ad": "f", "etiket": "Biçim", "tur": "secim", "secenekler": ["json", "csv", "pdf"], "zorunlu": true, "varsayilan": "json" },
-            { "ad": "o", "etiket": "Dosya adı", "tur": "metin", "zorunlu": true, "varsayilan": "rapor.json" }
+            {
+              "ad": "u",
+              "etiket": "Kullanıcı adı",
+              "tur": "metin",
+              "zorunlu": true
+            },
+            {
+              "ad": "f",
+              "etiket": "Biçim",
+              "tur": "secim",
+              "secenekler": [
+                "json",
+                "csv",
+                "pdf"
+              ],
+              "zorunlu": true,
+              "varsayilan": "json"
+            },
+            {
+              "ad": "o",
+              "etiket": "Dosya adı",
+              "tur": "metin",
+              "zorunlu": true,
+              "varsayilan": "rapor.json"
+            }
           ],
-          "komut": ["{giris}", { "alan": "u", "onek": "-u" }, { "alan": "f", "onek": "-f" }, { "alan": "o", "onek": "-o" }] },
-        { "id": "listele-u", "etiket": "Modülleri listele", "aciklama": "Kullanıcı adı kategorilerini ve modüllerini gösterir (-lu).",
-          "alanlar": [], "komut": ["{giris}", "-lu"] },
-        { "id": "listele-e", "etiket": "E-posta modülleri", "aciklama": "E-posta kategorilerini ve modüllerini gösterir (-le).",
-          "alanlar": [], "komut": ["{giris}", "-le"] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "u",
+              "onek": "-u"
+            },
+            {
+              "alan": "f",
+              "onek": "-f"
+            },
+            {
+              "alan": "o",
+              "onek": "-o"
+            }
+          ]
+        },
+        {
+          "id": "listele-u",
+          "etiket": "Modülleri listele",
+          "aciklama": "Kullanıcı adı kategorilerini ve modüllerini gösterir (-lu).",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "-lu"
+          ]
+        },
+        {
+          "id": "listele-e",
+          "etiket": "E-posta modülleri",
+          "aciklama": "E-posta kategorilerini ve modüllerini gösterir (-le).",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "-le"
+          ]
+        }
       ]
     },
     {
-      "id": "telefon", "ad": "Telefon bilgisi", "kategori": "OSINT", "ikon": "📞",
-      "konum": { "tur": "yerlesik", "betik": "telefon.py", "moduller": ["phonenumbers"] },
-      "kur": ["pip", "install", "--upgrade", "phonenumbers"],
+      "id": "telefon",
+      "ad": "Telefon bilgisi",
+      "kategori": "OSINT",
+      "ikon": "📞",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "telefon.py",
+        "moduller": [
+          "phonenumbers"
+        ]
+      },
+      "kur": [
+        "pip",
+        "install",
+        "--upgrade",
+        "phonenumbers"
+      ],
       "yardim_kesfi": false,
       "bilgi": {
         "ozet": "Telefon numarasının ülkesini, hat türünü, operatörünü ve saat dilimini gösterir.",
         "ne_yapar": "Google'ın açık libphonenumber verisiyle numarayı çevrimdışı çözümler: geçerli mi, hangi ülke, mobil mi sabit mi, ilk tahsis edilen operatör ve saat dilimi. Hiçbir siteye sorgu göndermez.",
         "nasil": "Numara taşındıysa operatör bilgisi güncel olmayabilir.",
-        "gereksinim": ["pip install phonenumbers"], "root": false, "internet": false
+        "gereksinim": [
+          "pip install phonenumbers"
+        ],
+        "root": false,
+        "internet": false
       },
       "kullanim": [
         "Numarayı +90 ile başlayarak yaz (ör. +90 532 000 00 00).",
@@ -129,24 +436,65 @@
         "▶ Çalıştır'a bas; bilgiler terminalde tablo olarak gelir."
       ],
       "eylemler": [
-        { "id": "sorgula", "etiket": "Numarayı çözümle", "aciklama": "Çevrimdışı numara bilgisi.",
-          "ornek": { "numara": "+90 212 000 00 00" },
+        {
+          "id": "sorgula",
+          "etiket": "Numarayı çözümle",
+          "aciklama": "Çevrimdışı numara bilgisi.",
+          "ornek": {
+            "numara": "+90 212 000 00 00"
+          },
           "alanlar": [
-            { "ad": "numara", "etiket": "Telefon numarası", "tur": "metin", "zorunlu": true, "ipucu": "+90 5xx xxx xx xx" },
-            { "ad": "bolge", "etiket": "Varsayılan ülke", "tur": "metin", "varsayilan": "TR", "yardim": "Numara + ile başlamıyorsa kullanılır" }
+            {
+              "ad": "numara",
+              "etiket": "Telefon numarası",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "+90 5xx xxx xx xx"
+            },
+            {
+              "ad": "bolge",
+              "etiket": "Varsayılan ülke",
+              "tur": "metin",
+              "varsayilan": "TR",
+              "yardim": "Numara + ile başlamıyorsa kullanılır"
+            }
           ],
-          "komut": ["{giris}", { "alan": "numara" }, { "alan": "bolge", "onek": "--bolge" }] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "numara"
+            },
+            {
+              "alan": "bolge",
+              "onek": "--bolge"
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "websift", "ad": "WebSift", "kategori": "OSINT",
-      "konum": { "tur": "dizin", "yol": "{araclar}/WebSift", "giris": "WebSift/websift.sh" }, "kaynak": "s-r-e-e-r-a-j/WebSift",
+      "id": "websift",
+      "ad": "WebSift",
+      "kategori": "OSINT",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/WebSift",
+        "giris": "WebSift/websift.sh"
+      },
+      "kaynak": "s-r-e-e-r-a-j/WebSift",
       "yardim_kesfi": false,
       "bilgi": {
         "ozet": "Bir web sitesinden e-posta, telefon ve bağlantıları çıkarır.",
         "ne_yapar": "Verilen sayfayı curl ile indirip içindeki e-posta adreslerini, telefon numaralarını ve sosyal medya/diğer bağlantıları ayıklar.",
         "nasil": "Araç normalde soru sorarak çalışır; panel bu soruları formdan alıp araca sırayla yanıtlar.",
-        "gereksinim": ["bash", "curl", "grep", "wget"], "root": false, "internet": true
+        "gereksinim": [
+          "bash",
+          "curl",
+          "grep",
+          "wget"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "«Siteyi tara» kartını seç.",
@@ -155,29 +503,98 @@
         "Panel aracın sorularını otomatik yanıtlar; sonuçlar terminalde listelenir. «Kaydet» işaretliyse dosyaya da yazılır."
       ],
       "eylemler": [
-        { "id": "tara", "tip": "senaryo", "etiket": "Siteyi tara", "aciklama": "Soruları formdan otomatik yanıtlar.",
-          "ornek": { "url": "https://example.com" },
+        {
+          "id": "tara",
+          "tip": "senaryo",
+          "etiket": "Siteyi tara",
+          "aciklama": "Soruları formdan otomatik yanıtlar.",
+          "ornek": {
+            "url": "https://example.com"
+          },
           "alanlar": [
-            { "ad": "url", "etiket": "Web adresi", "tur": "metin", "zorunlu": true, "ipucu": "https://ornek.com" },
-            { "ad": "eposta", "etiket": "E-posta adresleri", "tur": "bayrak", "varsayilan": true },
-            { "ad": "telefon", "etiket": "Telefon numaraları", "tur": "bayrak", "varsayilan": true },
-            { "ad": "baglanti", "etiket": "Sosyal medya ve diğer bağlantılar", "tur": "bayrak", "varsayilan": true },
-            { "ad": "kaydet", "etiket": "Sonuçları dosyaya kaydet", "tur": "bayrak" }
+            {
+              "ad": "url",
+              "etiket": "Web adresi",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "https://ornek.com"
+            },
+            {
+              "ad": "eposta",
+              "etiket": "E-posta adresleri",
+              "tur": "bayrak",
+              "varsayilan": true
+            },
+            {
+              "ad": "telefon",
+              "etiket": "Telefon numaraları",
+              "tur": "bayrak",
+              "varsayilan": true
+            },
+            {
+              "ad": "baglanti",
+              "etiket": "Sosyal medya ve diğer bağlantılar",
+              "tur": "bayrak",
+              "varsayilan": true
+            },
+            {
+              "ad": "kaydet",
+              "etiket": "Sonuçları dosyaya kaydet",
+              "tur": "bayrak"
+            }
           ],
-          "komut": ["{giris}"],
-          "girdiler": [ "{url}", { "alan": "eposta", "evet": "y", "hayir": "n" }, { "alan": "telefon", "evet": "y", "hayir": "n" },
-                        { "alan": "baglanti", "evet": "y", "hayir": "n" }, { "alan": "kaydet", "evet": "y", "hayir": "n" } ] }
+          "komut": [
+            "{giris}"
+          ],
+          "girdiler": [
+            "{url}",
+            {
+              "alan": "eposta",
+              "evet": "y",
+              "hayir": "n"
+            },
+            {
+              "alan": "telefon",
+              "evet": "y",
+              "hayir": "n"
+            },
+            {
+              "alan": "baglanti",
+              "evet": "y",
+              "hayir": "n"
+            },
+            {
+              "alan": "kaydet",
+              "evet": "y",
+              "hayir": "n"
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "hive", "ad": "H.I.V.E", "kategori": "OSINT",
-      "konum": { "tur": "dizin", "yol": "{araclar}/H.I.V.E", "giris": "hive.py" }, "kaynak": "Shad0w-ops/H.I.V.E",
+      "id": "hive",
+      "ad": "H.I.V.E",
+      "kategori": "OSINT",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/H.I.V.E",
+        "giris": "hive.py"
+      },
+      "kaynak": "Shad0w-ops/H.I.V.E",
       "yardim_kesfi": false,
       "bilgi": {
         "ozet": "Telefon, IP, e-posta ve kullanıcı adı sorgularını tek menüde toplayan OSINT aracı.",
         "ne_yapar": "Modüller: 1 Truecaller (numara sahibi), 2 Shodan (IP'deki açık servisler), 3 IP konumu, 4 IntelX (sızıntı arama), 5 E-posta doğrulama (Hunter), 6 Sherlock (kullanıcı adı), 7 MAC değiştirme, 8 CredFetch (yerel veritabanında arama), 9 API anahtarlarını ayarla.",
         "nasil": "Açılışta root kontrolü yapar; panel «Sahte root» ile bunu geçer. 7 numaralı MAC değiştirme gerçek root ister, çalışmaz. 1, 2, 4 ve 5 numaralı modüller ilgili sitenin API anahtarını ister; 3 ve 6 anahtarsız çalışır.",
-        "gereksinim": ["python", "proot", "less", "API anahtarları (isteğe bağlı)"], "root": true, "internet": true
+        "gereksinim": [
+          "python",
+          "proot",
+          "less",
+          "API anahtarları (isteğe bağlı)"
+        ],
+        "root": true,
+        "internet": true
       },
       "kullanim": [
         "«Sahte root (proot -0)» kutusunun işaretli olduğundan emin ol, «H.I.V.E'yi başlat»a bas.",
@@ -187,35 +604,203 @@
         "Sonuç 'less' içinde açılırsa okuduktan sonra «q · less'ten çık»a bas. Kaydetme sorusuna «y» ya da «n», ana menüye dönmek için «⏎ Enter»."
       ],
       "eylemler": [
-        { "id": "baslat", "tip": "etkilesimli", "etiket": "H.I.V.E'yi başlat", "aciklama": "Menüyü açar; seçimleri hızlı düğmelerle yap.", "alanlar": [] }
+        {
+          "id": "baslat",
+          "tip": "etkilesimli",
+          "etiket": "H.I.V.E'yi başlat",
+          "aciklama": "Menüyü açar; seçimleri hızlı düğmelerle yap.",
+          "alanlar": []
+        }
       ],
       "hizli_tuslar": [
-        { "etiket": "3 · IP konumu", "gonder": "3\r" },
-        { "etiket": "6 · Sherlock", "gonder": "6\r" },
-        { "etiket": "2 · Shodan", "gonder": "2\r" },
-        { "etiket": "4 · IntelX", "gonder": "4\r" },
-        { "etiket": "1 · Truecaller", "gonder": "1\r" },
-        { "etiket": "5 · E-posta doğrula", "gonder": "5\r" },
-        { "etiket": "8 · CredFetch", "gonder": "8\r" },
-        { "etiket": "9 · API anahtarları", "gonder": "9\r" },
-        { "etiket": "⏎ Enter", "gonder": "\r" },
-        { "etiket": "y", "gonder": "y\r" },
-        { "etiket": "n", "gonder": "n\r" },
-        { "etiket": "q · less'ten çık", "gonder": "q" },
-        { "etiket": "0 · Çıkış", "gonder": "0\r" }
+        {
+          "etiket": "3 · IP konumu",
+          "gonder": "3\r"
+        },
+        {
+          "etiket": "6 · Sherlock",
+          "gonder": "6\r"
+        },
+        {
+          "etiket": "2 · Shodan",
+          "gonder": "2\r"
+        },
+        {
+          "etiket": "4 · IntelX",
+          "gonder": "4\r"
+        },
+        {
+          "etiket": "1 · Truecaller",
+          "gonder": "1\r"
+        },
+        {
+          "etiket": "5 · E-posta doğrula",
+          "gonder": "5\r"
+        },
+        {
+          "etiket": "8 · CredFetch",
+          "gonder": "8\r"
+        },
+        {
+          "etiket": "9 · API anahtarları",
+          "gonder": "9\r"
+        },
+        {
+          "etiket": "⏎ Enter",
+          "gonder": "\r"
+        },
+        {
+          "etiket": "y",
+          "gonder": "y\r"
+        },
+        {
+          "etiket": "n",
+          "gonder": "n\r"
+        },
+        {
+          "etiket": "q · less'ten çık",
+          "gonder": "q"
+        },
+        {
+          "etiket": "0 · Çıkış",
+          "gonder": "0\r"
+        }
       ]
     },
-
     {
-      "id": "xsubfind3r", "ad": "xsubfind3r", "kategori": "Keşif",
-      "konum": { "tur": "komut", "ad": "xsubfind3r" },
+      "id": "osintx",
+      "ad": "OSINT-X (açık kod)",
+      "kategori": "OSINT",
+      "ikon": "🕵️",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "osintx.py"
+      },
+      "kur": [
+        "pip",
+        "install",
+        "--upgrade",
+        "phonenumbers",
+        "instaloader"
+      ],
+      "yardim_kesfi": false,
+      "yerine_gecer": "osint-X",
+      "bilgi": {
+        "ozet": "Telefon numarası, IP adresi ve herkese açık Instagram profili sorgusu.",
+        "ne_yapar": "osint-X'in açık kaynaklı karşılığı. osint-X'in kodu gizlenmiş (marshal/zlib/base64) olduğundan ne yaptığı denetlenemez. Aynı üç işi okunabilir kodla yapar: numara çözümleme (çevrimdışı), IP konumu (ip-api.com) ve Instagram'ın herkese açık profil bilgisi (takipçi, takip, gönderi sayısı, biyografi, gizli/doğrulanmış mı).",
+        "nasil": "Instagram sık sorguda geçici olarak engelleyebilir; o zaman instaloader denenir. Gizli hesapların gönderileri görünmez.",
+        "gereksinim": [
+          "pip install phonenumbers",
+          "pip install instaloader (isteğe bağlı)"
+        ],
+        "root": false,
+        "internet": true
+      },
+      "kullanim": [
+        "Ne sorgulamak istediğini seç: telefon, IP ya da Instagram.",
+        "Kutuya numarayı / IP'yi / kullanıcı adını yaz ve ▶ Çalıştır.",
+        "Kullanıcı adının diğer sitelerde olup olmadığı için Sherlock'u kullan."
+      ],
+      "eylemler": [
+        {
+          "id": "telefon",
+          "etiket": "Telefon numarası",
+          "aciklama": "Ülke, hat türü, operatör, saat dilimi.",
+          "ornek": {
+            "numara": "+90 212 000 00 00"
+          },
+          "alanlar": [
+            {
+              "ad": "numara",
+              "etiket": "Numara",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "+90 5xx xxx xx xx"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "telefon",
+            "--",
+            {
+              "alan": "numara"
+            }
+          ]
+        },
+        {
+          "id": "ip",
+          "etiket": "IP / alan adı konumu",
+          "aciklama": "Boş bırakırsan kendi IP'n.",
+          "ornek": {
+            "ip": "8.8.8.8"
+          },
+          "alanlar": [
+            {
+              "ad": "ip",
+              "etiket": "IP ya da alan adı",
+              "tur": "metin",
+              "ipucu": "8.8.8.8 · ornek.com"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "ip",
+            {
+              "alan": "ip"
+            }
+          ]
+        },
+        {
+          "id": "instagram",
+          "etiket": "Instagram profili",
+          "aciklama": "Herkese açık profil bilgisi.",
+          "ornek": {
+            "kullanici": "instagram"
+          },
+          "alanlar": [
+            {
+              "ad": "kullanici",
+              "etiket": "Kullanıcı adı",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "kullaniciadi"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "instagram",
+            {
+              "alan": "kullanici"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xsubfind3r",
+      "ad": "xsubfind3r",
+      "kategori": "Keşif",
+      "konum": {
+        "tur": "komut",
+        "ad": "xsubfind3r"
+      },
       "kaynak_depo": "hueristiq/xsubfind3r",
-      "kur": ["go", "install", "-v", "github.com/hueristiq/xsubfind3r/cmd/xsubfind3r@latest"],
+      "kur": [
+        "go",
+        "install",
+        "-v",
+        "github.com/hueristiq/xsubfind3r/cmd/xsubfind3r@latest"
+      ],
       "bilgi": {
         "ozet": "Bir alan adının alt alan adlarını pasif kaynaklardan bulur.",
         "ne_yapar": "Hedef sunucuya dokunmadan sertifika kayıtları (crt.sh), web arşivleri ve benzeri açık kaynaklardan alt alan adlarını (ör. mail.ornek.com) toplar.",
         "nasil": "Bazı kaynaklar API anahtarı ister; anahtarlar ~/.config/xsubfind3r/config.yaml dosyasına yazılır. Anahtarsız kaynaklar da sonuç verir.",
-        "gereksinim": ["golang", "go install"], "root": false, "internet": true
+        "gereksinim": [
+          "golang",
+          "go install"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "«Alt alan adı bul» kartını seç.",
@@ -223,28 +808,87 @@
         "▶ Çalıştır'a bas; bulunan alt alan adları satır satır gelir. Kaydetmek için dosya adı ver."
       ],
       "eylemler": [
-        { "id": "bul", "etiket": "Alt alan adı bul", "aciklama": "Pasif kaynaklardan alt alan adlarını listeler.",
-          "ornek": { "alan": "example.com" },
+        {
+          "id": "bul",
+          "etiket": "Alt alan adı bul",
+          "aciklama": "Pasif kaynaklardan alt alan adlarını listeler.",
+          "ornek": {
+            "alan": "example.com"
+          },
           "alanlar": [
-            { "ad": "alan", "etiket": "Alan adı", "tur": "metin", "zorunlu": true, "ipucu": "ornek.com" },
-            { "ad": "cikti", "etiket": "Kaydedilecek dosya", "tur": "metin", "ipucu": "altalanlar.txt" },
-            { "ad": "sessiz", "etiket": "Yalnızca sonuçları göster", "tur": "bayrak", "varsayilan": true }
+            {
+              "ad": "alan",
+              "etiket": "Alan adı",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "ornek.com"
+            },
+            {
+              "ad": "cikti",
+              "etiket": "Kaydedilecek dosya",
+              "tur": "metin",
+              "ipucu": "altalanlar.txt"
+            },
+            {
+              "ad": "sessiz",
+              "etiket": "Yalnızca sonuçları göster",
+              "tur": "bayrak",
+              "varsayilan": true
+            }
           ],
-          "komut": ["{giris}", { "alan": "alan", "onek": "-d" }, { "alan": "cikti", "onek": "-o" }, { "alan": "sessiz", "onek": "--silent" }] },
-        { "id": "kaynaklar", "etiket": "Kaynakları listele", "aciklama": "Kullanılan pasif kaynakları gösterir.", "alanlar": [],
-          "komut": ["{giris}", "--sources"] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "alan",
+              "onek": "-d"
+            },
+            {
+              "alan": "cikti",
+              "onek": "-o"
+            },
+            {
+              "alan": "sessiz",
+              "onek": "--silent"
+            }
+          ]
+        },
+        {
+          "id": "kaynaklar",
+          "etiket": "Kaynakları listele",
+          "aciklama": "Kullanılan pasif kaynakları gösterir.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "--sources"
+          ]
+        }
       ]
     },
     {
-      "id": "xurlfind3r", "ad": "xurlfind3r", "kategori": "Keşif",
-      "konum": { "tur": "komut", "ad": "xurlfind3r" },
+      "id": "xurlfind3r",
+      "ad": "xurlfind3r",
+      "kategori": "Keşif",
+      "konum": {
+        "tur": "komut",
+        "ad": "xurlfind3r"
+      },
       "kaynak_depo": "hueristiq/xurlfind3r",
-      "kur": ["go", "install", "-v", "github.com/hueristiq/xurlfind3r/cmd/xurlfind3r@latest"],
+      "kur": [
+        "go",
+        "install",
+        "-v",
+        "github.com/hueristiq/xurlfind3r/cmd/xurlfind3r@latest"
+      ],
       "bilgi": {
         "ozet": "Bir alan adına ait bilinen URL'leri pasif kaynaklardan toplar.",
         "ne_yapar": "Wayback Machine, Common Crawl, URLScan gibi kaynaklardan hedef alan adı altında görülmüş URL'leri listeler. Unutulmuş sayfaları ve parametreleri bulmaya yarar.",
         "nasil": "Çıktı çok uzun olabilir; dosyaya kaydetmen önerilir.",
-        "gereksinim": ["golang", "go install"], "root": false, "internet": true
+        "gereksinim": [
+          "golang",
+          "go install"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "«URL bul» kartını seç, alan adını yaz.",
@@ -252,30 +896,97 @@
         "Uzun sonuçlar için dosya adı ver, ▶ Çalıştır'a bas."
       ],
       "eylemler": [
-        { "id": "bul", "etiket": "URL bul", "aciklama": "Pasif kaynaklardan URL listeler.",
-          "ornek": { "alan": "example.com", "cikti": "urller.txt" },
+        {
+          "id": "bul",
+          "etiket": "URL bul",
+          "aciklama": "Pasif kaynaklardan URL listeler.",
+          "ornek": {
+            "alan": "example.com",
+            "cikti": "urller.txt"
+          },
           "alanlar": [
-            { "ad": "alan", "etiket": "Alan adı", "tur": "metin", "zorunlu": true, "ipucu": "ornek.com" },
-            { "ad": "alt", "etiket": "Alt alan adlarını da dahil et", "tur": "bayrak" },
-            { "ad": "cikti", "etiket": "Kaydedilecek dosya", "tur": "metin", "ipucu": "urller.txt" },
-            { "ad": "sessiz", "etiket": "Yalnızca sonuçları göster", "tur": "bayrak", "varsayilan": true }
+            {
+              "ad": "alan",
+              "etiket": "Alan adı",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "ornek.com"
+            },
+            {
+              "ad": "alt",
+              "etiket": "Alt alan adlarını da dahil et",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "cikti",
+              "etiket": "Kaydedilecek dosya",
+              "tur": "metin",
+              "ipucu": "urller.txt"
+            },
+            {
+              "ad": "sessiz",
+              "etiket": "Yalnızca sonuçları göster",
+              "tur": "bayrak",
+              "varsayilan": true
+            }
           ],
-          "komut": ["{giris}", { "alan": "alan", "onek": "-d" }, { "alan": "alt", "onek": "--include-subdomains" },
-                    { "alan": "cikti", "onek": "-o" }, { "alan": "sessiz", "onek": "--silent" }] },
-        { "id": "kaynaklar", "etiket": "Kaynakları listele", "aciklama": "Kullanılan pasif kaynakları gösterir.", "alanlar": [],
-          "komut": ["{giris}", "--sources"] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "alan",
+              "onek": "-d"
+            },
+            {
+              "alan": "alt",
+              "onek": "--include-subdomains"
+            },
+            {
+              "alan": "cikti",
+              "onek": "-o"
+            },
+            {
+              "alan": "sessiz",
+              "onek": "--silent"
+            }
+          ]
+        },
+        {
+          "id": "kaynaklar",
+          "etiket": "Kaynakları listele",
+          "aciklama": "Kullanılan pasif kaynakları gösterir.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "--sources"
+          ]
+        }
       ]
     },
     {
-      "id": "xcrawl3r", "ad": "xcrawl3r", "kategori": "Keşif",
-      "konum": { "tur": "komut", "ad": "xcrawl3r" },
+      "id": "xcrawl3r",
+      "ad": "xcrawl3r",
+      "kategori": "Keşif",
+      "konum": {
+        "tur": "komut",
+        "ad": "xcrawl3r"
+      },
       "kaynak_depo": "hueristiq/xcrawl3r",
-      "kur": ["go", "install", "-v", "github.com/hueristiq/xcrawl3r/cmd/xcrawl3r@latest"],
+      "kur": [
+        "go",
+        "install",
+        "-v",
+        "github.com/hueristiq/xcrawl3r/cmd/xcrawl3r@latest"
+      ],
       "bilgi": {
         "ozet": "Bir web sitesini gezerek bağlantılı URL'leri keşfeden örümcek.",
         "ne_yapar": "Verilen adresten başlayıp sayfalardaki bağlantıları izler ve bulduğu URL'leri listeler. Pasif araçların aksine siteye gerçekten istek gönderir.",
         "nasil": "Derinliği düşük tut (1-2); yüksek derinlik çok sayıda istek demektir.",
-        "gereksinim": ["golang", "go install"], "root": false, "internet": true
+        "gereksinim": [
+          "golang",
+          "go install"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "«Siteyi gez» kartını seç, başlangıç adresini https:// ile yaz.",
@@ -283,30 +994,98 @@
         "▶ Çalıştır'a bas; bulunan URL'ler canlı listelenir."
       ],
       "eylemler": [
-        { "id": "gez", "etiket": "Siteyi gez", "aciklama": "Bağlantıları izleyerek URL toplar.",
-          "ornek": { "url": "https://example.com", "derinlik": "1" },
+        {
+          "id": "gez",
+          "etiket": "Siteyi gez",
+          "aciklama": "Bağlantıları izleyerek URL toplar.",
+          "ornek": {
+            "url": "https://example.com",
+            "derinlik": "1"
+          },
           "alanlar": [
-            { "ad": "url", "etiket": "Başlangıç adresi", "tur": "metin", "zorunlu": true, "ipucu": "https://ornek.com" },
-            { "ad": "derinlik", "etiket": "Derinlik", "tur": "sayi", "varsayilan": "1" },
-            { "ad": "alan", "etiket": "Yalnızca bu alan adı", "tur": "metin", "ipucu": "ornek.com", "yardim": "Başka sitelere geçmeyi engeller" },
-            { "ad": "cikti", "etiket": "Kaydedilecek dosya", "tur": "metin", "ipucu": "gezinti.txt" },
-            { "ad": "sessiz", "etiket": "Yalnızca sonuçları göster", "tur": "bayrak", "varsayilan": true }
+            {
+              "ad": "url",
+              "etiket": "Başlangıç adresi",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "https://ornek.com"
+            },
+            {
+              "ad": "derinlik",
+              "etiket": "Derinlik",
+              "tur": "sayi",
+              "varsayilan": "1"
+            },
+            {
+              "ad": "alan",
+              "etiket": "Yalnızca bu alan adı",
+              "tur": "metin",
+              "ipucu": "ornek.com",
+              "yardim": "Başka sitelere geçmeyi engeller"
+            },
+            {
+              "ad": "cikti",
+              "etiket": "Kaydedilecek dosya",
+              "tur": "metin",
+              "ipucu": "gezinti.txt"
+            },
+            {
+              "ad": "sessiz",
+              "etiket": "Yalnızca sonuçları göster",
+              "tur": "bayrak",
+              "varsayilan": true
+            }
           ],
-          "komut": ["{giris}", { "alan": "url", "onek": "-u" }, { "alan": "derinlik", "onek": "--depth" }, { "alan": "alan", "onek": "-d" },
-                    { "alan": "cikti", "onek": "-o" }, { "alan": "sessiz", "onek": "--silent" }] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "url",
+              "onek": "-u"
+            },
+            {
+              "alan": "derinlik",
+              "onek": "--depth"
+            },
+            {
+              "alan": "alan",
+              "onek": "-d"
+            },
+            {
+              "alan": "cikti",
+              "onek": "-o"
+            },
+            {
+              "alan": "sessiz",
+              "onek": "--silent"
+            }
+          ]
+        }
       ]
     },
-
     {
-      "id": "nmap", "ad": "Nmap", "kategori": "Ağ",
-      "konum": { "tur": "komut", "ad": "nmap" },
-      "kur": ["pkg", "install", "-y", "nmap"],
+      "id": "nmap",
+      "ad": "Nmap",
+      "kategori": "Ağ",
+      "konum": {
+        "tur": "komut",
+        "ad": "nmap"
+      },
+      "kur": [
+        "pkg",
+        "install",
+        "-y",
+        "nmap"
+      ],
       "yardim_kesfi": false,
       "bilgi": {
         "ozet": "Ağdaki cihazları, açık portları ve çalışan servisleri bulur.",
         "ne_yapar": "Hedef IP, alan adı ya da IP aralığına paketler gönderip hangi cihazların ayakta olduğunu, hangi portların açık olduğunu ve bu portlarda hangi servisin çalıştığını raporlar.",
         "nasil": "Root olmadan Termux'ta TCP connect taraması yapılır; SYN (-sS), UDP (-sU) ve işletim sistemi tespiti (-O) gerçek root ister.",
-        "gereksinim": ["pkg install nmap"], "root": false, "internet": true,
+        "gereksinim": [
+          "pkg install nmap"
+        ],
+        "root": false,
+        "internet": true,
         "kaynak_url": "https://nmap.org/book/man.html"
       },
       "kullanim": [
@@ -316,38 +1095,165 @@
         "Yalnızca kendi ağında ya da izin aldığın sistemlerde tara."
       ],
       "eylemler": [
-        { "id": "ag", "etiket": "Ağ keşfi", "aciklama": "Aralıktaki ayakta olan cihazları listeler (-sn).",
-          "ornek": { "ag": "192.168.1.0/24" },
-          "alanlar": [ { "ad": "ag", "etiket": "Ağ aralığı", "tur": "metin", "zorunlu": true, "ipucu": "192.168.1.0/24" } ],
-          "komut": ["{giris}", "-sn", { "alan": "ag" }] },
-        { "id": "hizli", "etiket": "Hızlı tarama", "aciklama": "En sık kullanılan 100 portu tarar (-T4 -F).",
-          "ornek": { "hedef": "192.168.1.1" },
-          "alanlar": [ { "ad": "hedef", "etiket": "Hedef", "tur": "metin", "zorunlu": true, "ipucu": "192.168.1.1 veya ornek.com" } ],
-          "komut": ["{giris}", "-T4", "-F", { "alan": "hedef" }] },
-        { "id": "port", "etiket": "Port taraması", "aciklama": "Belirli portları tarar.",
-          "ornek": { "hedef": "192.168.1.1", "portlar": "22,80,443" },
+        {
+          "id": "ag",
+          "etiket": "Ağ keşfi",
+          "aciklama": "Aralıktaki ayakta olan cihazları listeler (-sn).",
+          "ornek": {
+            "ag": "192.168.1.0/24"
+          },
           "alanlar": [
-            { "ad": "hedef", "etiket": "Hedef", "tur": "metin", "zorunlu": true, "ipucu": "192.168.1.1" },
-            { "ad": "portlar", "etiket": "Portlar", "tur": "metin", "zorunlu": true, "ipucu": "22,80,443 veya 1-1000" },
-            { "ad": "surum", "etiket": "Servis sürümünü de bul (-sV)", "tur": "bayrak" },
-            { "ad": "acik", "etiket": "Yalnızca açık portları göster", "tur": "bayrak", "varsayilan": true }
+            {
+              "ad": "ag",
+              "etiket": "Ağ aralığı",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "192.168.1.0/24"
+            }
           ],
-          "komut": ["{giris}", "-T4", { "alan": "surum", "onek": "-sV" }, { "alan": "acik", "onek": "--open" }, { "alan": "portlar", "onek": "-p" }, { "alan": "hedef" }] },
-        { "id": "servis", "etiket": "Servis/sürüm", "aciklama": "Yaygın portlarda servis ve sürüm tespiti (-sV).",
-          "ornek": { "hedef": "192.168.1.1" },
-          "alanlar": [ { "ad": "hedef", "etiket": "Hedef", "tur": "metin", "zorunlu": true } ],
-          "komut": ["{giris}", "-T4", "-sV", { "alan": "hedef" }] }
+          "komut": [
+            "{giris}",
+            "-sn",
+            {
+              "alan": "ag"
+            }
+          ]
+        },
+        {
+          "id": "hizli",
+          "etiket": "Hızlı tarama",
+          "aciklama": "En sık kullanılan 100 portu tarar (-T4 -F).",
+          "ornek": {
+            "hedef": "192.168.1.1"
+          },
+          "alanlar": [
+            {
+              "ad": "hedef",
+              "etiket": "Hedef",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "192.168.1.1 veya ornek.com"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "-T4",
+            "-F",
+            {
+              "alan": "hedef"
+            }
+          ]
+        },
+        {
+          "id": "port",
+          "etiket": "Port taraması",
+          "aciklama": "Belirli portları tarar.",
+          "ornek": {
+            "hedef": "192.168.1.1",
+            "portlar": "22,80,443"
+          },
+          "alanlar": [
+            {
+              "ad": "hedef",
+              "etiket": "Hedef",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "192.168.1.1"
+            },
+            {
+              "ad": "portlar",
+              "etiket": "Portlar",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "22,80,443 veya 1-1000"
+            },
+            {
+              "ad": "surum",
+              "etiket": "Servis sürümünü de bul (-sV)",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "acik",
+              "etiket": "Yalnızca açık portları göster",
+              "tur": "bayrak",
+              "varsayilan": true
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "-T4",
+            {
+              "alan": "surum",
+              "onek": "-sV"
+            },
+            {
+              "alan": "acik",
+              "onek": "--open"
+            },
+            {
+              "alan": "portlar",
+              "onek": "-p"
+            },
+            {
+              "alan": "hedef"
+            }
+          ]
+        },
+        {
+          "id": "servis",
+          "etiket": "Servis/sürüm",
+          "aciklama": "Yaygın portlarda servis ve sürüm tespiti (-sV).",
+          "ornek": {
+            "hedef": "192.168.1.1"
+          },
+          "alanlar": [
+            {
+              "ad": "hedef",
+              "etiket": "Hedef",
+              "tur": "metin",
+              "zorunlu": true
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "-T4",
+            "-sV",
+            {
+              "alan": "hedef"
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "trafficwatch", "ad": "TrafficWatch", "kategori": "Ağ",
-      "konum": { "tur": "dizin", "yol": "{araclar}/TrafficWatch", "giris_argv": ["python", "-m", "app.trafficwatch"] }, "kaynak": "HalilDeniz/TrafficWatch",
-      "kur_pip": ["scapy", "colorama", "pyfiglet"],
+      "id": "trafficwatch",
+      "ad": "TrafficWatch",
+      "kategori": "Ağ",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/TrafficWatch",
+        "giris_argv": [
+          "python",
+          "-m",
+          "app.trafficwatch"
+        ]
+      },
+      "kaynak": "HalilDeniz/TrafficWatch",
+      "kur_pip": [
+        "scapy",
+        "colorama",
+        "pyfiglet"
+      ],
       "bilgi": {
         "ozet": "PCAP dosyalarındaki ağ paketlerini analiz eder.",
         "ne_yapar": "Önceden kaydedilmiş bir paket yakalama (.pcap) dosyasını okuyup protokol, kaynak ve hedef bilgilerini özetler; protokole göre süzebilir.",
         "nasil": "Canlı dinleme yapmaz, yalnızca dosya okur; bu yüzden root gerekmez. Depoyla gelen example.pcap ile deneyebilirsin.",
-        "gereksinim": ["python", "scapy"], "root": false, "internet": false
+        "gereksinim": [
+          "python",
+          "scapy"
+        ],
+        "root": false,
+        "internet": false
       },
       "kullanim": [
         "«PCAP incele» kartında «Örneği doldur»a basarsan depodaki example.pcap seçilir.",
@@ -355,27 +1261,361 @@
         "İstersen protokol seç (DNS, HTTP…) ve kaç paket gösterileceğini yaz, ▶ Çalıştır'a bas."
       ],
       "eylemler": [
-        { "id": "incele", "etiket": "PCAP incele", "aciklama": "Dosyadaki paketleri özetler.",
-          "ornek": { "dosya": "example.pcap", "sayi": "20" },
+        {
+          "id": "incele",
+          "etiket": "PCAP incele",
+          "aciklama": "Dosyadaki paketleri özetler.",
+          "ornek": {
+            "dosya": "example.pcap",
+            "sayi": "20"
+          },
           "alanlar": [
-            { "ad": "dosya", "etiket": "PCAP dosyası", "tur": "metin", "zorunlu": true, "ipucu": "example.pcap" },
-            { "ad": "protokol", "etiket": "Protokol", "tur": "secim", "secenekler": ["ARP", "ICMP", "TCP", "UDP", "DNS", "DHCP", "HTTP", "SNMP", "LLMNR", "NetBIOS"] },
-            { "ad": "sayi", "etiket": "Gösterilecek paket sayısı", "tur": "sayi", "ipucu": "50" },
-            { "ad": "yaz", "etiket": "Süzülenleri bu dosyaya yaz", "tur": "metin", "ipucu": "suzulmus.pcap" }
+            {
+              "ad": "dosya",
+              "etiket": "PCAP dosyası",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "example.pcap"
+            },
+            {
+              "ad": "protokol",
+              "etiket": "Protokol",
+              "tur": "secim",
+              "secenekler": [
+                "ARP",
+                "ICMP",
+                "TCP",
+                "UDP",
+                "DNS",
+                "DHCP",
+                "HTTP",
+                "SNMP",
+                "LLMNR",
+                "NetBIOS"
+              ]
+            },
+            {
+              "ad": "sayi",
+              "etiket": "Gösterilecek paket sayısı",
+              "tur": "sayi",
+              "ipucu": "50"
+            },
+            {
+              "ad": "yaz",
+              "etiket": "Süzülenleri bu dosyaya yaz",
+              "tur": "metin",
+              "ipucu": "suzulmus.pcap"
+            }
           ],
-          "komut": ["{giris}", { "alan": "dosya", "onek": "-f" }, { "alan": "protokol", "onek": "-p" }, { "alan": "sayi", "onek": "-c" }, { "alan": "yaz", "onek": "-w" }] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "dosya",
+              "onek": "-f"
+            },
+            {
+              "alan": "protokol",
+              "onek": "-p"
+            },
+            {
+              "alan": "sayi",
+              "onek": "-c"
+            },
+            {
+              "alan": "yaz",
+              "onek": "-w"
+            }
+          ]
+        }
       ]
     },
-
     {
-      "id": "xss-vibes", "ad": "XSS Vibes", "kategori": "Web",
-      "konum": { "tur": "dizin", "yol": "{araclar}/xss_vibes", "giris": "main.py" }, "kaynak": "faiyazahmad07/xss_vibes",
-      "kur_pip": ["requests", "colorama", "wafw00f"],
+      "id": "agtara",
+      "ad": "Ağ Tarayıcı (agtara)",
+      "kategori": "Ağ",
+      "ikon": "📶",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "agtara.py"
+      },
+      "yardim_kesfi": false,
+      "yerine_gecer": "NetProbe",
+      "bilgi": {
+        "ozet": "Aynı Wi-Fi'deki cihazları bulur: IP, ad, MAC, üretici, açık portlar. Root gerekmez.",
+        "ne_yapar": "NetProbe'un Termux karşılığı. NetProbe ham ARP paketi gönderir (root ister); agtara aynı bilgiyi root'suz toplar: yaygın portlara TCP bağlantısı dener (yanıt veren ya da 'reddedildi' diyen cihaz ayaktadır), yanıt vermeyenlere ping atar, adları NetBIOS (Windows), mDNS (telefon/Apple/yazıcı) ve ters DNS ile bulur. MAC adresinden üretici (Apple, Samsung…) çıkarılır.",
+        "nasil": "Android, uygulamaların ARP tablosunu okumasını engeller; bu yüzden MAC çoğu cihazda yalnızca NetBIOS yanıtından gelir. Telefonlar uykudayken yanıt vermeyebilir; canlı izleme bunları zamanla yakalar.",
+        "gereksinim": [
+          "python (ek paket yok)"
+        ],
+        "root": false,
+        "internet": false
+      },
+      "kullanim": [
+        "Telefonun taramak istediğin Wi-Fi'a bağlı olsun.",
+        "«Ağı tara» kartında hedefi boş bırak: telefonun bulunduğu /24 ağ (ör. 192.168.1.0/24) taranır.",
+        "Üretici sütunu boşsa bir kez «Üretici veritabanını indir»e bas.",
+        "Ağa kimin girip çıktığını görmek için «Canlı izle»yi aç; durdurmak için ■ Durdur."
+      ],
+      "eylemler": [
+        {
+          "id": "tara",
+          "etiket": "Ağı tara",
+          "aciklama": "Ağdaki cihazları bir kez listeler (~20-40 sn).",
+          "alanlar": [
+            {
+              "ad": "hedef",
+              "etiket": "Hedef ağ",
+              "tur": "metin",
+              "ipucu": "boş = telefonun ağı · 192.168.1.0/24 · 192.168.1.10-50",
+              "yardim": "Birden çok hedefi boşlukla ayır"
+            },
+            {
+              "ad": "hizli",
+              "etiket": "Hızlı (daha az port)",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "uretici",
+              "etiket": "Üretici süzgeci",
+              "tur": "metin",
+              "ipucu": "Apple, Samsung, Xiaomi…"
+            },
+            {
+              "ad": "cikti",
+              "etiket": "Sonucu kaydet",
+              "tur": "metin",
+              "ipucu": "cihazlar.csv ya da cihazlar.json"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            {
+              "alan": "hedef",
+              "onek": "-t",
+              "bol": true
+            },
+            {
+              "alan": "hizli",
+              "onek": "--hizli"
+            },
+            {
+              "alan": "uretici",
+              "onek": "-m"
+            },
+            {
+              "alan": "cikti",
+              "onek": "-o"
+            }
+          ]
+        },
+        {
+          "id": "canli",
+          "etiket": "Canlı izle",
+          "aciklama": "Ağı sürekli tarar; yeni katılan ve ayrılan cihazları işaretler.",
+          "alanlar": [
+            {
+              "ad": "aralik",
+              "etiket": "Tarama aralığı (sn)",
+              "tur": "sayi",
+              "varsayilan": "15"
+            },
+            {
+              "ad": "hedef",
+              "etiket": "Hedef ağ",
+              "tur": "metin",
+              "ipucu": "boş = telefonun ağı"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "-l",
+            "--hizli",
+            {
+              "alan": "aralik",
+              "onek": "-s"
+            },
+            {
+              "alan": "hedef",
+              "onek": "-t",
+              "bol": true
+            }
+          ]
+        },
+        {
+          "id": "uretici",
+          "etiket": "Üretici veritabanını indir",
+          "aciklama": "MAC → üretici eşlemesini (Wireshark manuf, ~2 MB) indirir.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "--uretici-indir"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trafik",
+      "ad": "Trafik İzleyici",
+      "kategori": "Ağ",
+      "ikon": "🔬",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "trafik.py",
+        "programlar": [
+          "clang"
+        ]
+      },
+      "kur": [
+        "pkg",
+        "install",
+        "-y",
+        "clang"
+      ],
+      "yardim_kesfi": false,
+      "yerine_gecer": "Deluder",
+      "bilgi": {
+        "ozet": "Bir programın gönderip aldığı veriyi canlı gösterir; HTTPS içeriği şifresi çözülmüş görünür.",
+        "ne_yapar": "Deluder'ın Termux karşılığı. Deluder Frida ile çalışan bir sürecin send/recv ve SSL_read/SSL_write çağrılarını yakalar (root ister). Trafik İzleyici aynı fonksiyonları LD_PRELOAD kancasıyla (kanca.so) yakalar: programı kendisi başlatır, giden/gelen her parçayı karşı adresle birlikte metin ya da hexdump olarak gösterir. Vekil modu araya giren bir TCP vekilidir.",
+        "nasil": "Yalnızca Termux içindeki programlar izlenir (curl, wget, python, git, nmap…); Android uygulamaları (APK) ve Go ile yazılmış araçlar izlenemez. İlk çalıştırmada kanca.so clang ile derlenir.",
+        "gereksinim": [
+          "pkg install clang"
+        ],
+        "root": false,
+        "internet": false
+      },
+      "kullanim": [
+        "«Programı izle» kartına izlemek istediğin komutu yaz (ör. curl -s https://example.com).",
+        "▶ Çalıştır: komut çalışır, altında ↑ GİDEN / ↓ GELEN parçalar listelenir.",
+        "Yalnızca HTTPS içeriğini görmek için «Yalnızca TLS» kutusunu işaretle.",
+        "Kalıcı kayıt için «Kayıt dosyası»na bir ad yaz (JSON Lines)."
+      ],
+      "eylemler": [
+        {
+          "id": "calistir",
+          "etiket": "Programı izle",
+          "aciklama": "Komutu kanca ile başlatır ve trafiğini gösterir.",
+          "ornek": {
+            "komut": "curl -s https://example.com"
+          },
+          "alanlar": [
+            {
+              "ad": "komut",
+              "etiket": "İzlenecek komut",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "curl -s https://example.com"
+            },
+            {
+              "ad": "tls",
+              "etiket": "Yalnızca TLS (şifresi çözülmüş)",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "hex",
+              "etiket": "Hexdump olarak göster",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "sessiz",
+              "etiket": "Yalnızca başlıklar",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "kaydet",
+              "etiket": "Kayıt dosyası",
+              "tur": "metin",
+              "ipucu": "trafik.jsonl"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "calistir",
+            {
+              "alan": "tls",
+              "onek": "--yalniz-tls"
+            },
+            {
+              "alan": "hex",
+              "onek": "--hex"
+            },
+            {
+              "alan": "sessiz",
+              "onek": "--sessiz"
+            },
+            {
+              "alan": "kaydet",
+              "onek": "-k"
+            },
+            "--",
+            {
+              "alan": "komut",
+              "bol": true
+            }
+          ]
+        },
+        {
+          "id": "vekil",
+          "etiket": "Araya giren vekil",
+          "aciklama": "Yerel bir portu dinler, bağlantıları hedefe aktarır ve kaydeder.",
+          "ornek": {
+            "hedef": "example.com:80"
+          },
+          "alanlar": [
+            {
+              "ad": "hedef",
+              "etiket": "Hedef (host:port)",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "example.com:80"
+            },
+            {
+              "ad": "dinle",
+              "etiket": "Yerel port",
+              "tur": "sayi",
+              "varsayilan": "8888"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "vekil",
+            {
+              "alan": "hedef",
+              "onek": "--hedef"
+            },
+            {
+              "alan": "dinle",
+              "onek": "--dinle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xss-vibes",
+      "ad": "XSS Vibes",
+      "kategori": "Web",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/xss_vibes",
+        "giris": "main.py"
+      },
+      "kaynak": "faiyazahmad07/xss_vibes",
+      "kur_pip": [
+        "requests",
+        "colorama",
+        "wafw00f"
+      ],
       "bilgi": {
         "ozet": "Web uygulamalarında XSS (siteler arası betik) açıklarını otomatik arar.",
         "ne_yapar": "URL'deki parametrelere test yükleri gönderip yanıtta yansıyıp yansımadığını kontrol eder; istersen önce WAF (güvenlik duvarı) tespiti yapıp ona uygun yükler seçer.",
         "nasil": "Test edilecek adres parametre içermeli (ör. ?q=test). Yalnızca izinli hedeflerde kullan; istekler sunucu kayıtlarında görünür.",
-        "gereksinim": ["python", "requests", "wafw00f"], "root": false, "internet": true
+        "gereksinim": [
+          "python",
+          "requests",
+          "wafw00f"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "Tek adres için «Tek URL tara»yı seç; adres parametreli olmalı (ör. https://site/ara?q=1).",
@@ -383,40 +1623,276 @@
         "Sonuçlar terminalde ve verdiğin çıktı dosyasında (araç klasöründe) olur."
       ],
       "eylemler": [
-        { "id": "url", "etiket": "Tek URL tara", "aciklama": "Tek bir parametreli adresi test eder.",
-          "ornek": { "u": "http://testphp.vulnweb.com/search.php?test=query", "o": "xss_sonuc.txt" },
+        {
+          "id": "url",
+          "etiket": "Tek URL tara",
+          "aciklama": "Tek bir parametreli adresi test eder.",
+          "ornek": {
+            "u": "http://testphp.vulnweb.com/search.php?test=query",
+            "o": "xss_sonuc.txt"
+          },
           "alanlar": [
-            { "ad": "u", "etiket": "Parametreli URL", "tur": "metin", "zorunlu": true, "ipucu": "https://site/sayfa?id=1" },
-            { "ad": "o", "etiket": "Çıktı dosyası", "tur": "metin", "zorunlu": true, "varsayilan": "xss_sonuc.txt" },
-            { "ad": "waf", "etiket": "Önce WAF tespit et (--waf)", "tur": "bayrak" },
-            { "ad": "t", "etiket": "Eşzamanlı istek (en çok 10)", "tur": "sayi", "varsayilan": "5" }
+            {
+              "ad": "u",
+              "etiket": "Parametreli URL",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "https://site/sayfa?id=1"
+            },
+            {
+              "ad": "o",
+              "etiket": "Çıktı dosyası",
+              "tur": "metin",
+              "zorunlu": true,
+              "varsayilan": "xss_sonuc.txt"
+            },
+            {
+              "ad": "waf",
+              "etiket": "Önce WAF tespit et (--waf)",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "t",
+              "etiket": "Eşzamanlı istek (en çok 10)",
+              "tur": "sayi",
+              "varsayilan": "5"
+            }
           ],
-          "komut": ["{giris}", { "alan": "u", "onek": "-u" }, { "alan": "o", "onek": "-o" }, { "alan": "waf", "onek": "--waf" }, { "alan": "t", "onek": "-t" }] },
-        { "id": "dosya", "etiket": "Dosyadan tara", "aciklama": "Her satırında bir URL olan dosyadaki adresleri test eder.",
+          "komut": [
+            "{giris}",
+            {
+              "alan": "u",
+              "onek": "-u"
+            },
+            {
+              "alan": "o",
+              "onek": "-o"
+            },
+            {
+              "alan": "waf",
+              "onek": "--waf"
+            },
+            {
+              "alan": "t",
+              "onek": "-t"
+            }
+          ]
+        },
+        {
+          "id": "dosya",
+          "etiket": "Dosyadan tara",
+          "aciklama": "Her satırında bir URL olan dosyadaki adresleri test eder.",
           "alanlar": [
-            { "ad": "f", "etiket": "URL listesi dosyası", "tur": "metin", "zorunlu": true, "ipucu": "/sdcard/Download/urller.txt" },
-            { "ad": "o", "etiket": "Çıktı dosyası", "tur": "metin", "zorunlu": true, "varsayilan": "xss_sonuc.txt" },
-            { "ad": "t", "etiket": "Eşzamanlı istek (en çok 10)", "tur": "sayi", "varsayilan": "5" }
+            {
+              "ad": "f",
+              "etiket": "URL listesi dosyası",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "/sdcard/Download/urller.txt"
+            },
+            {
+              "ad": "o",
+              "etiket": "Çıktı dosyası",
+              "tur": "metin",
+              "zorunlu": true,
+              "varsayilan": "xss_sonuc.txt"
+            },
+            {
+              "ad": "t",
+              "etiket": "Eşzamanlı istek (en çok 10)",
+              "tur": "sayi",
+              "varsayilan": "5"
+            }
           ],
-          "komut": ["{giris}", { "alan": "f", "onek": "-f" }, { "alan": "o", "onek": "-o" }, { "alan": "t", "onek": "-t" }] },
-        { "id": "gez", "etiket": "Gezip tara", "aciklama": "Önce siteyi gezip parametreli adresleri bulur, sonra test eder (--crawl).",
+          "komut": [
+            "{giris}",
+            {
+              "alan": "f",
+              "onek": "-f"
+            },
+            {
+              "alan": "o",
+              "onek": "-o"
+            },
+            {
+              "alan": "t",
+              "onek": "-t"
+            }
+          ]
+        },
+        {
+          "id": "gez",
+          "etiket": "Gezip tara",
+          "aciklama": "Önce siteyi gezip parametreli adresleri bulur, sonra test eder (--crawl).",
           "alanlar": [
-            { "ad": "u", "etiket": "Site adresi", "tur": "metin", "zorunlu": true, "ipucu": "https://site" },
-            { "ad": "o", "etiket": "Çıktı dosyası", "tur": "metin", "zorunlu": true, "varsayilan": "xss_sonuc.txt" }
+            {
+              "ad": "u",
+              "etiket": "Site adresi",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "https://site"
+            },
+            {
+              "ad": "o",
+              "etiket": "Çıktı dosyası",
+              "tur": "metin",
+              "zorunlu": true,
+              "varsayilan": "xss_sonuc.txt"
+            }
           ],
-          "komut": ["{giris}", { "alan": "u", "onek": "-u" }, "--crawl", { "alan": "o", "onek": "-o" }] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "u",
+              "onek": "-u"
+            },
+            "--crawl",
+            {
+              "alan": "o",
+              "onek": "-o"
+            }
+          ]
+        }
       ]
     },
-
     {
-      "id": "autopentestx", "ad": "AutoPentestX", "kategori": "Tarama",
-      "konum": { "tur": "dizin", "yol": "{araclar}/AutoPentestX", "giris": "main.py" }, "kaynak": "Gowtham-Darkseid/AutoPentestX",
-      "kur_pip": ["python-nmap", "requests", "reportlab", "sqlparse"],
+      "id": "site-bilgi",
+      "ad": "Site Bilgi",
+      "kategori": "Web",
+      "ikon": "🌐",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "site-bilgi.py"
+      },
+      "yardim_kesfi": false,
+      "yerine_gecer": "Webspoilt (DDoS hariç)",
+      "bilgi": {
+        "ozet": "Bir sitenin DNS, HTTP başlıkları, TLS sertifikası, robots.txt, açık portlar, konum ve WHOIS bilgisi.",
+        "ne_yapar": "Webspoilt'in bilgi toplama kısmının Termux karşılığı. Eksik güvenlik başlıklarını, yakında bitecek sertifikayı, SPF kaydı olmamasını ve internete açık veritabanı portlarını işaretler. Webspoilt'teki DoS/DDoS seçeneği bilinçli olarak yazılmadı.",
+        "nasil": "Her adım tek istek ya da tek bağlantıdır; siteyi yormaz. Yalnızca kendi sitende ya da izin aldığın sitelerde kullan.",
+        "gereksinim": [
+          "python (ek paket yok)"
+        ],
+        "root": false,
+        "internet": true
+      },
+      "kullanim": [
+        "«Tam rapor» kartına alan adını yaz (ör. example.com) ve ▶ Çalıştır.",
+        "Yalnızca belirli bölümler için «Seçili adımlar»ı kullan (ör. tls whois).",
+        "Raporu saklamak için «JSON'a kaydet» alanına dosya adı yaz."
+      ],
+      "eylemler": [
+        {
+          "id": "tam",
+          "etiket": "Tam rapor",
+          "aciklama": "DNS, HTTP, TLS, robots.txt, portlar, konum, WHOIS.",
+          "ornek": {
+            "hedef": "example.com"
+          },
+          "alanlar": [
+            {
+              "ad": "hedef",
+              "etiket": "Site",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "example.com"
+            },
+            {
+              "ad": "portyok",
+              "etiket": "Port denemesini atla",
+              "tur": "bayrak"
+            },
+            {
+              "ad": "cikti",
+              "etiket": "JSON'a kaydet",
+              "tur": "metin",
+              "ipucu": "rapor.json"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            {
+              "alan": "portyok",
+              "onek": "--port-yok"
+            },
+            {
+              "alan": "cikti",
+              "onek": "-o"
+            },
+            "--",
+            {
+              "alan": "hedef"
+            }
+          ]
+        },
+        {
+          "id": "secili",
+          "etiket": "Seçili adımlar",
+          "aciklama": "Adımlar: dns http tls robots port konum whois",
+          "ornek": {
+            "hedef": "example.com",
+            "adimlar": "tls whois"
+          },
+          "alanlar": [
+            {
+              "ad": "hedef",
+              "etiket": "Site",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "example.com"
+            },
+            {
+              "ad": "adimlar",
+              "etiket": "Adımlar",
+              "tur": "metin",
+              "zorunlu": true,
+              "varsayilan": "dns http tls",
+              "yardim": "Boşlukla ayır: dns http tls robots port konum whois"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "-a",
+            {
+              "alan": "adimlar",
+              "bol": true
+            },
+            "--",
+            {
+              "alan": "hedef"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autopentestx",
+      "ad": "AutoPentestX",
+      "kategori": "Tarama",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/AutoPentestX",
+        "giris": "main.py"
+      },
+      "kaynak": "Gowtham-Darkseid/AutoPentestX",
+      "kur_pip": [
+        "python-nmap",
+        "requests",
+        "reportlab",
+        "sqlparse"
+      ],
       "bilgi": {
         "ozet": "Hedef üzerinde otomatik tarama yapıp zafiyet raporu (PDF) üretir.",
         "ne_yapar": "Sırasıyla Nmap ile port/servis taraması, CVE araması, isteğe bağlı web taraması (Nikto/SQLMap) ve risk değerlendirmesi yapar; sonucu reports/ klasörüne PDF olarak yazar.",
         "nasil": "Çalışma ihtimali düşük: tarama modülü SYN (-sS), UDP ve işletim sistemi tespiti kullanıyor, bunlar gerçek root ister. Root'suz telefonda hata verebilir. Başlarken 'Do you have authorization' diye sorar; yalnızca izinli hedefte 'yes' yaz.",
-        "gereksinim": ["nmap", "python-nmap", "reportlab", "gerçek root (tam tarama için)"], "root": true, "internet": true
+        "gereksinim": [
+          "nmap",
+          "python-nmap",
+          "reportlab",
+          "gerçek root (tam tarama için)"
+        ],
+        "root": true,
+        "internet": true
       },
       "kullanim": [
         "«Tam değerlendirme» kartında hedefi yaz.",
@@ -425,27 +1901,86 @@
         "Rapor araç klasöründeki reports/ altına kaydedilir."
       ],
       "eylemler": [
-        { "id": "tam", "etiket": "Tam değerlendirme", "aciklama": "Tarama + CVE + risk raporu.",
-          "ornek": { "t": "192.168.1.1" },
+        {
+          "id": "tam",
+          "etiket": "Tam değerlendirme",
+          "aciklama": "Tarama + CVE + risk raporu.",
+          "ornek": {
+            "t": "192.168.1.1"
+          },
           "alanlar": [
-            { "ad": "t", "etiket": "Hedef", "tur": "metin", "zorunlu": true, "ipucu": "192.168.1.1 veya ornek.com" },
-            { "ad": "n", "etiket": "Raporda test eden adı", "tur": "metin", "ipucu": "Adın" },
-            { "ad": "web", "etiket": "Web taramasını atla (--skip-web)", "tur": "bayrak", "varsayilan": true },
-            { "ad": "exploit", "etiket": "İstismar değerlendirmesini atla (--skip-exploit)", "tur": "bayrak", "varsayilan": true }
+            {
+              "ad": "t",
+              "etiket": "Hedef",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "192.168.1.1 veya ornek.com"
+            },
+            {
+              "ad": "n",
+              "etiket": "Raporda test eden adı",
+              "tur": "metin",
+              "ipucu": "Adın"
+            },
+            {
+              "ad": "web",
+              "etiket": "Web taramasını atla (--skip-web)",
+              "tur": "bayrak",
+              "varsayilan": true
+            },
+            {
+              "ad": "exploit",
+              "etiket": "İstismar değerlendirmesini atla (--skip-exploit)",
+              "tur": "bayrak",
+              "varsayilan": true
+            }
           ],
-          "komut": ["{giris}", { "alan": "t", "onek": "-t" }, { "alan": "n", "onek": "-n" }, { "alan": "web", "onek": "--skip-web" }, { "alan": "exploit", "onek": "--skip-exploit" }] }
+          "komut": [
+            "{giris}",
+            {
+              "alan": "t",
+              "onek": "-t"
+            },
+            {
+              "alan": "n",
+              "onek": "-n"
+            },
+            {
+              "alan": "web",
+              "onek": "--skip-web"
+            },
+            {
+              "alan": "exploit",
+              "onek": "--skip-exploit"
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "metasploit", "ad": "Metasploit", "kategori": "Tarama",
-      "konum": { "tur": "komut", "ad": "msfconsole" },
-      "kur": ["pkg", "install", "-y", "metasploit"],
+      "id": "metasploit",
+      "ad": "Metasploit",
+      "kategori": "Tarama",
+      "konum": {
+        "tur": "komut",
+        "ad": "msfconsole"
+      },
+      "kur": [
+        "pkg",
+        "install",
+        "-y",
+        "metasploit"
+      ],
       "yardim_kesfi": false,
       "bilgi": {
         "ozet": "Sızma testi ve zafiyet doğrulama çerçevesi.",
         "ne_yapar": "Bilinen açıklar için modüller, tarayıcılar ve yardımcı araçlar sunan kapsamlı bir test çerçevesi.",
         "nasil": "Termux deposunda bulunmayabilir; bulunmazsa kurulum hata verir. Topluluk kurulum betikleri resmi değildir, çalıştırmadan önce içeriğini oku. Yalnızca yazılı izinli sistemlerde kullan.",
-        "gereksinim": ["pkg install metasploit (~1 GB)"], "root": false, "internet": true
+        "gereksinim": [
+          "pkg install metasploit (~1 GB)"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "«Konsolu başlat»a bas; ilk açılış birkaç dakika sürebilir.",
@@ -453,55 +1988,61 @@
         "Çıkmak için «exit» düğmesine bas."
       ],
       "eylemler": [
-        { "id": "konsol", "etiket": "Konsolu başlat", "aciklama": "msfconsole'u açar (-q: açılış yazısı olmadan).", "alanlar": [], "komut": ["{giris}", "-q"] }
+        {
+          "id": "konsol",
+          "etiket": "Konsolu başlat",
+          "aciklama": "msfconsole'u açar (-q: açılış yazısı olmadan).",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "-q"
+          ]
+        }
       ],
       "hizli_tuslar": [
-        { "etiket": "help", "gonder": "help\r" },
-        { "etiket": "search …", "gonder": "search " },
-        { "etiket": "back", "gonder": "back\r" },
-        { "etiket": "exit", "gonder": "exit\r" }
+        {
+          "etiket": "help",
+          "gonder": "help\r"
+        },
+        {
+          "etiket": "search …",
+          "gonder": "search "
+        },
+        {
+          "etiket": "back",
+          "gonder": "back\r"
+        },
+        {
+          "etiket": "exit",
+          "gonder": "exit\r"
+        }
       ]
     },
-
     {
-      "id": "tor", "ad": "Tor", "kategori": "Gizlilik",
-      "konum": { "tur": "komut", "ad": "tor" },
-      "kur": ["pkg", "install", "-y", "tor", "torsocks"],
-      "yardim_kesfi": false,
-      "bilgi": {
-        "ozet": "Tor ağını başlatır, IP'ni kontrol eder ve komutları Tor üzerinden çalıştırır.",
-        "ne_yapar": "Termux'un kendi tor paketiyle telefonda bir Tor istemcisi (127.0.0.1:9050) çalıştırır. Böylece seçtiğin komutların trafiği Tor ağından geçer. Root gerekmez; yalnızca torsocks ile başlattığın komutlar etkilenir, telefonun geri kalanı etkilenmez.",
-        "nasil": "GhostRoute ve IPGhost'un yerine geçer; onlar Termux'ta çalışmaz.",
-        "gereksinim": ["pkg install tor torsocks"], "root": false, "internet": true
+      "id": "ehtp",
+      "ad": "Ethical Hacking Tools (Python)",
+      "kategori": "Koleksiyon",
+      "konum": {
+        "tur": "koleksiyon",
+        "yol": "{araclar}/ethical-hacking-tools-python"
       },
-      "kullanim": [
-        "«Tor'u başlat»a bas ve iş sekmesini açık bırak; 'Bootstrapped 100%' yazınca hazırdır.",
-        "«Normal IP»ye ve ardından «Tor IP'si»ne bas; iki adres farklıysa Tor çalışıyordur.",
-        "Başka bir komutu Tor'dan geçirmek için «Tor ile çalıştır» kartına komutu yaz (ör. curl https://check.torproject.org).",
-        "Yeni bir çıkış IP'si için «Yeni kimlik»e bas. Tor'u kapatmak için Tor iş sekmesinde ■ Durdur."
+      "kaynak": "x4nth055/ethical-hacking-tools-python",
+      "kur_pip": [
+        "requests",
+        "beautifulsoup4",
+        "colorama",
+        "tqdm"
       ],
-      "eylemler": [
-        { "id": "baslat", "etiket": "Tor'u başlat", "aciklama": "Tor istemcisini başlatır; sekmesi açık kaldıkça çalışır.", "alanlar": [], "komut": ["{giris}"] },
-        { "id": "ip", "etiket": "Normal IP", "aciklama": "Tor'suz görünen IP adresin.", "alanlar": [], "komut": ["curl", "-s", "https://api.ipify.org"] },
-        { "id": "torip", "etiket": "Tor IP'si", "aciklama": "Tor üzerinden görünen IP adresi.", "alanlar": [],
-          "komut": ["curl", "-s", "--socks5-hostname", "127.0.0.1:9050", "https://api.ipify.org"] },
-        { "id": "yeni", "etiket": "Yeni kimlik", "aciklama": "Tor'a yeni devre kurdurur (SIGHUP).", "alanlar": [], "komut": ["pkill", "-HUP", "-x", "tor"] },
-        { "id": "ile", "etiket": "Tor ile çalıştır", "aciklama": "Yazdığın komutu torsocks ile Tor üzerinden çalıştırır.",
-          "ornek": { "komut": "curl -s https://check.torproject.org/api/ip" },
-          "alanlar": [ { "ad": "komut", "etiket": "Komut", "tur": "metin", "zorunlu": true, "ipucu": "curl https://ornek.com" } ],
-          "komut": ["torsocks", { "alan": "komut", "bol": true }] }
-      ]
-    },
-
-    {
-      "id": "ehtp", "ad": "Ethical Hacking Tools (Python)", "kategori": "Koleksiyon",
-      "konum": { "tur": "koleksiyon", "yol": "{araclar}/ethical-hacking-tools-python" }, "kaynak": "x4nth055/ethical-hacking-tools-python",
-      "kur_pip": ["requests", "beautifulsoup4", "colorama", "tqdm"],
       "bilgi": {
         "ozet": "Bir etik hacking kitabındaki küçük, öğretici Python betikleri.",
         "ne_yapar": "Port tarayıcı, alt alan adı bulucu, şifre gücü ölçer gibi tek dosyalık örnek araçlar içerir. Her betik ayrı bir araç gibi kullanılır.",
         "nasil": "Bazı betikler ek paket ya da root ister; hata çıktısında eksik paketin adı yazar (pip install <ad>).",
-        "gereksinim": ["python", "betiğe göre ek paketler"], "root": false, "internet": true
+        "gereksinim": [
+          "python",
+          "betiğe göre ek paketler"
+        ],
+        "root": false,
+        "internet": true
       },
       "kullanim": [
         "«Betik» listesinden bir betik seç; panel o betiğin --help çıktısını okuyup formu kendiliğinden çizer.",
@@ -509,59 +2050,563 @@
         "ModuleNotFoundError görürsen Termux Terminali'nde pip install <eksik_paket> çalıştır."
       ]
     },
-
     {
-      "id": "one-liner-osint", "ad": "One-Liner OSINT", "kategori": "Belge",
-      "konum": { "tur": "belge", "yol": "{araclar}/One-Liner-OSINT" }, "kaynak": "yogsec/One-Liner-OSINT",
+      "id": "one-liner-osint",
+      "ad": "One-Liner OSINT",
+      "kategori": "Belge",
+      "konum": {
+        "tur": "belge",
+        "yol": "{araclar}/One-Liner-OSINT"
+      },
+      "kaynak": "yogsec/One-Liner-OSINT",
       "bilgi": {
         "ozet": "Tek satırlık OSINT komutlarından oluşan kopya kâğıdı.",
         "ne_yapar": "Çalıştırılabilir bir program değil; README içinde hazır komutlar var.",
-        "gereksinim": ["Yok"], "root": false, "internet": false
+        "gereksinim": [
+          "Yok"
+        ],
+        "root": false,
+        "internet": false
       },
-      "kullanim": [ "Belgeyi aşağıda oku.", "Denemek istediğin komutu kopyalayıp Termux Terminali'ne yapıştır." ]
+      "kullanim": [
+        "Belgeyi aşağıda oku.",
+        "Denemek istediğin komutu kopyalayıp Termux Terminali'ne yapıştır."
+      ]
     },
     {
-      "id": "eht-list", "ad": "Ethical Hacking Tools listesi", "kategori": "Belge",
-      "konum": { "tur": "belge", "yol": "{araclar}/Ethical-Hacking-Tools" }, "kaynak": "dev-angelist/Ethical-Hacking-Tools",
+      "id": "eht-list",
+      "ad": "Ethical Hacking Tools listesi",
+      "kategori": "Belge",
+      "konum": {
+        "tur": "belge",
+        "yol": "{araclar}/Ethical-Hacking-Tools"
+      },
+      "kaynak": "dev-angelist/Ethical-Hacking-Tools",
       "bilgi": {
         "ozet": "Etik hacking araçlarının kategorilere ayrılmış listesi ve kullanım notları.",
         "ne_yapar": "Başvuru belgesi.",
-        "gereksinim": ["Yok"], "root": false, "internet": false
+        "gereksinim": [
+          "Yok"
+        ],
+        "root": false,
+        "internet": false
       },
-      "kullanim": [ "Belgeyi aşağıda oku." ]
+      "kullanim": [
+        "Belgeyi aşağıda oku."
+      ]
     },
-
-    { "id": "netprobe", "ad": "NetProbe", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/NetProbe" }, "kaynak": "HalilDeniz/NetProbe",
-      "calismaz": "Ağ taraması için ham ARP paketi (scapy srp) gönderir; Android'de bu gerçek root ister, sahte root (proot) da işe yaramaz. Yerine Nmap → «Ağ keşfi»ni kullan.",
-      "bilgi": { "ozet": "ARP ile yerel ağ tarayıcı (Termux'ta çalışmaz).", "root": true } },
-    { "id": "ghostroute", "ad": "GhostRoute", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/GhostRoute" }, "kaynak": "s-r-e-e-r-a-j/GhostRoute",
-      "calismaz": "sudo ve iptables ile tüm sistem trafiğini yönlendirir; Termux'ta sudo ve iptables yok. Yerine «Tor» aracını kullan.",
-      "bilgi": { "ozet": "Tüm trafiği Tor'dan geçirir (Termux'ta çalışmaz).", "root": true } },
-    { "id": "ipghost", "ad": "IPGhost", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/IPGhost" }, "kaynak": "s-r-e-e-r-a-j/IPGhost",
-      "calismaz": "Tor'u systemctl ile yönetir ve sudo ister; Termux'ta systemd yok. Yerine «Tor» → «Yeni kimlik»i kullan.",
-      "bilgi": { "ozet": "IP'yi Tor ile periyodik değiştirir (Termux'ta çalışmaz).", "root": true } },
-    { "id": "deluder", "ad": "Deluder", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/deluder" }, "kaynak": "Warxim/deluder",
+    {
+      "id": "torgecit",
+      "ad": "Tor Geçidi",
+      "kategori": "Gizlilik",
+      "ikon": "🧅",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "torgecit.py",
+        "programlar": [
+          "tor"
+        ]
+      },
+      "kur": [
+        "pkg",
+        "install",
+        "-y",
+        "tor",
+        "torsocks"
+      ],
+      "yardim_kesfi": false,
+      "yerine_gecer": "GhostRoute, IPGhost",
+      "bilgi": {
+        "ozet": "Tor'u başlatır, çıkış IP'sini gösterir, IP'yi elle ya da aralıklarla değiştirir. Root gerekmez.",
+        "ne_yapar": "GhostRoute ve IPGhost'un Termux karşılığı. Onlar iptables ile tüm telefon trafiğini Tor'a yönlendirir ve IP'yi systemd ile Tor'u yeniden başlatarak değiştirir (root ister). Tor Geçidi kendi ayarıyla Tor'u başlatır, yeni IP için Tor'un kontrol portuna SIGNAL NEWNYM gönderir ve check.torproject.org ile trafiğin gerçekten Tor'dan çıktığını doğrular.",
+        "nasil": "Root olmadan telefonun TAMAMI Tor'a yönlendirilemez. Yalnızca «Tor kabuğu»nda ya da «Tor ile çalıştır»da başlattığın komutlar (curl, git, python, sherlock…) Tor'dan geçer. Tarayıcı ve diğer uygulamalar için Orbot uygulamasını kullan.",
+        "gereksinim": [
+          "pkg install tor torsocks"
+        ],
+        "root": false,
+        "internet": true
+      },
+      "kullanim": [
+        "«Tor'u başlat»a bas; 'hazır' yazınca Tor arka planda çalışır (sekmeyi kapatabilirsin).",
+        "«Durum / sızıntı kontrolü» gerçek IP'n ile Tor IP'sini karşılaştırır.",
+        "«Yeni IP» çıkış adresini değiştirir; «Otomatik IP değiştir» bunu belirli aralıklarla yapar.",
+        "Komutları Tor'dan geçirmek için «Tor kabuğu»nu aç ya da «Tor ile çalıştır» kartına komutu yaz.",
+        "İşin bitince «Tor'u durdur»."
+      ],
+      "eylemler": [
+        {
+          "id": "baslat",
+          "etiket": "Tor'u başlat",
+          "aciklama": "Tor'u arka planda başlatır ve hazır olmasını bekler.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "baslat"
+          ]
+        },
+        {
+          "id": "durum",
+          "etiket": "Durum / sızıntı kontrolü",
+          "aciklama": "Tor çalışıyor mu, trafik Tor'dan mı çıkıyor?",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "durum"
+          ]
+        },
+        {
+          "id": "ip",
+          "etiket": "Tor IP'si ve konumu",
+          "aciklama": "Çıkış düğümünün IP'si, ülkesi, şehri.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "ip"
+          ]
+        },
+        {
+          "id": "yeni",
+          "etiket": "Yeni IP",
+          "aciklama": "Yeni Tor devresi kurdurur (çıkış IP'si değişir).",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "yeni"
+          ]
+        },
+        {
+          "id": "oto",
+          "etiket": "Otomatik IP değiştir",
+          "aciklama": "Belirli aralıklarla IP değiştirir (GhostRoute --auto).",
+          "alanlar": [
+            {
+              "ad": "aralik",
+              "etiket": "Aralık (sn)",
+              "tur": "sayi",
+              "varsayilan": "60"
+            },
+            {
+              "ad": "sayi",
+              "etiket": "Kaç kez (0 = sonsuz)",
+              "tur": "sayi",
+              "varsayilan": "0"
+            },
+            {
+              "ad": "konum",
+              "etiket": "Her seferinde konumu göster",
+              "tur": "bayrak"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            "oto",
+            {
+              "alan": "aralik",
+              "onek": "-a"
+            },
+            {
+              "alan": "sayi",
+              "onek": "-n"
+            },
+            {
+              "alan": "konum",
+              "onek": "-k"
+            }
+          ]
+        },
+        {
+          "id": "kabuk",
+          "etiket": "Tor kabuğu",
+          "aciklama": "Bu kabukta çalıştırdığın her komut Tor'dan geçer.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "kabuk"
+          ]
+        },
+        {
+          "id": "ile",
+          "etiket": "Tor ile çalıştır",
+          "aciklama": "Yazdığın komutu torsocks ile Tor üzerinden çalıştırır.",
+          "ornek": {
+            "komut": "curl -s https://check.torproject.org/api/ip"
+          },
+          "alanlar": [
+            {
+              "ad": "komut",
+              "etiket": "Komut",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "curl https://ornek.com"
+            }
+          ],
+          "komut": [
+            "torsocks",
+            {
+              "alan": "komut",
+              "bol": true
+            }
+          ]
+        },
+        {
+          "id": "durdur",
+          "etiket": "Tor'u durdur",
+          "aciklama": "Tor Geçidi'nin başlattığı Tor'u kapatır.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "durdur"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yz-asistan",
+      "ad": "YZ Güvenlik Asistanı",
+      "kategori": "Yardımcı",
+      "ikon": "🤖",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "yz-asistan.py"
+      },
+      "kur": [
+        "pkg",
+        "install",
+        "-y",
+        "ollama"
+      ],
+      "yardim_kesfi": false,
+      "yerine_gecer": "Neutron",
+      "bilgi": {
+        "ozet": "Telefonda çalışan yapay zekâya güvenlik soruları sor, tarama çıktılarını yorumlat.",
+        "ne_yapar": "Neutron'un Termux karşılığı. Neutron PyTorch ile modeli kendisi çalıştırır (Termux'ta kurulamaz). Burada model Ollama ile çalışır; betik Türkçe güvenlik asistanı talimatıyla sohbet eder. Veri internete gitmez.",
+        "nasil": "Önce «Ollama'yı başlat» (sekme açık kalsın), sonra bir kez «Model indir». 4 GB RAM'li telefonlarda qwen2.5:0.5b ya da 1.5b önerilir. Ollama başka bir bilgisayarda çalışıyorsa «Sunucu» alanına adresini yaz.",
+        "gereksinim": [
+          "pkg install ollama",
+          "ollama pull qwen2.5:1.5b"
+        ],
+        "root": false,
+        "internet": false
+      },
+      "kullanim": [
+        "«Ollama'yı başlat»a bas ve o sekmeyi açık bırak.",
+        "«Model indir» ile bir model indir (bir kez, ~1 GB).",
+        "«Soru sor» kartına sorunu yaz; istersen bir tarama çıktısı dosyası ekle.",
+        "Uzun konuşma için «Sohbet»i aç; giriş satırından yaz."
+      ],
+      "eylemler": [
+        {
+          "id": "sor",
+          "etiket": "Soru sor",
+          "aciklama": "Tek soru; yanıt akarak gelir.",
+          "ornek": {
+            "soru": "Nmap'te -sV ve -sC ne işe yarar?"
+          },
+          "alanlar": [
+            {
+              "ad": "soru",
+              "etiket": "Soru",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "SQL enjeksiyonu nasıl önlenir?"
+            },
+            {
+              "ad": "dosya",
+              "etiket": "Eklenecek dosya",
+              "tur": "metin",
+              "ipucu": "~/nmap-sonuc.txt"
+            },
+            {
+              "ad": "model",
+              "etiket": "Model",
+              "tur": "metin",
+              "ipucu": "boş = kurulu ilk model"
+            },
+            {
+              "ad": "sunucu",
+              "etiket": "Sunucu",
+              "tur": "metin",
+              "ipucu": "http://127.0.0.1:11434"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            {
+              "alan": "dosya",
+              "onek": "-d"
+            },
+            {
+              "alan": "model",
+              "onek": "-m"
+            },
+            {
+              "alan": "sunucu",
+              "onek": "--sunucu"
+            },
+            "--",
+            {
+              "alan": "soru"
+            }
+          ]
+        },
+        {
+          "id": "sohbet",
+          "etiket": "Sohbet",
+          "aciklama": "Sohbet modu: /model, /dosya, /temizle, /cik komutları.",
+          "alanlar": [
+            {
+              "ad": "model",
+              "etiket": "Model",
+              "tur": "metin",
+              "ipucu": "boş = kurulu ilk model"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            {
+              "alan": "model",
+              "onek": "-m"
+            }
+          ]
+        },
+        {
+          "id": "serve",
+          "etiket": "Ollama'yı başlat",
+          "aciklama": "Ollama sunucusunu çalıştırır; sekmesi açık kalmalı.",
+          "alanlar": [],
+          "komut": [
+            "ollama",
+            "serve"
+          ]
+        },
+        {
+          "id": "pull",
+          "etiket": "Model indir",
+          "aciklama": "Ollama modelini indirir.",
+          "alanlar": [
+            {
+              "ad": "model",
+              "etiket": "Model",
+              "tur": "metin",
+              "zorunlu": true,
+              "varsayilan": "qwen2.5:1.5b"
+            }
+          ],
+          "komut": [
+            "ollama",
+            "pull",
+            {
+              "alan": "model"
+            }
+          ]
+        },
+        {
+          "id": "modeller",
+          "etiket": "Kurulu modeller",
+          "aciklama": "İndirilmiş modelleri listeler.",
+          "alanlar": [],
+          "komut": [
+            "{giris}",
+            "--modeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aracbul",
+      "ad": "Araç Bulucu",
+      "kategori": "Yardımcı",
+      "ikon": "🧭",
+      "konum": {
+        "tur": "yerlesik",
+        "betik": "aracbul.py"
+      },
+      "yardim_kesfi": false,
+      "yerine_gecer": "ToolHunt",
+      "bilgi": {
+        "ozet": "Ne yapmak istediğini yaz; 2800+ güvenlik aracı arasından uygun olanları bulur.",
+        "ne_yapar": "ToolHunt'ın Termux karşılığı. Aynı araç listesini (ad, açıklama, GitHub adresi) kullanır. ToolHunt'taki BM25 puanlamasını aynen uygular; PyTorch isteyen vektör araması yerine Türkçe→İngilizce eş anlamlı sözlüğü ve araç adına bulanık eşleşme kullanır. Telefonda kurulu olanları ✔ ile işaretler.",
+        "nasil": "Liste ilk aramada indirilir (~1 MB) ve önbelleğe alınır. Türkçe arama çalışır ama İngilizce anahtar kelimeler daha isabetlidir.",
+        "gereksinim": [
+          "python (ek paket yok)"
+        ],
+        "root": false,
+        "internet": true
+      },
+      "kullanim": [
+        "«Araç ara» kartına ne yapmak istediğini yaz (ör. «alt alan adı bulma», «wifi parola», «subdomain»).",
+        "▶ Çalıştır: puana göre sıralı araçlar, açıklamaları ve GitHub adresleriyle gelir.",
+        "Beğendiğin aracı git clone ile ~/araclar içine kurarsan panelde «Keşfedilen» altında görünür."
+      ],
+      "eylemler": [
+        {
+          "id": "ara",
+          "etiket": "Araç ara",
+          "aciklama": "Göreve göre araç önerir.",
+          "ornek": {
+            "sorgu": "alt alan adı bulma"
+          },
+          "alanlar": [
+            {
+              "ad": "sorgu",
+              "etiket": "Ne yapmak istiyorsun?",
+              "tur": "metin",
+              "zorunlu": true,
+              "ipucu": "subdomain, wifi parola, instagram osint…"
+            },
+            {
+              "ad": "sayi",
+              "etiket": "Sonuç sayısı",
+              "tur": "sayi",
+              "varsayilan": "10"
+            },
+            {
+              "ad": "yenile",
+              "etiket": "Listeyi yeniden indir",
+              "tur": "bayrak"
+            }
+          ],
+          "komut": [
+            "{giris}",
+            {
+              "alan": "sayi",
+              "onek": "-n"
+            },
+            {
+              "alan": "yenile",
+              "onek": "--yenile"
+            },
+            "--",
+            {
+              "alan": "sorgu"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "netprobe",
+      "ad": "NetProbe",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/NetProbe"
+      },
+      "kaynak": "HalilDeniz/NetProbe",
+      "calismaz": "Ağ taraması için ham ARP paketi (scapy srp) gönderir; Android'de bu gerçek root ister, sahte root (proot) da işe yaramaz.",
+      "bilgi": {
+        "ozet": "ARP ile yerel ağ tarayıcı (Termux'ta çalışmaz).",
+        "root": true
+      },
+      "yerine": "agtara"
+    },
+    {
+      "id": "ghostroute",
+      "ad": "GhostRoute",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/GhostRoute"
+      },
+      "kaynak": "s-r-e-e-r-a-j/GhostRoute",
+      "calismaz": "sudo ve iptables ile tüm sistem trafiğini yönlendirir; Termux'ta sudo ve iptables yok.",
+      "bilgi": {
+        "ozet": "Tüm trafiği Tor'dan geçirir (Termux'ta çalışmaz).",
+        "root": true
+      },
+      "yerine": "torgecit"
+    },
+    {
+      "id": "ipghost",
+      "ad": "IPGhost",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/IPGhost"
+      },
+      "kaynak": "s-r-e-e-r-a-j/IPGhost",
+      "calismaz": "Tor'u systemctl ile yönetir ve sudo ister; Termux'ta systemd yok.",
+      "bilgi": {
+        "ozet": "IP'yi Tor ile periyodik değiştirir (Termux'ta çalışmaz).",
+        "root": true
+      },
+      "yerine": "torgecit"
+    },
+    {
+      "id": "deluder",
+      "ad": "Deluder",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/deluder"
+      },
+      "kaynak": "Warxim/deluder",
       "calismaz": "Başka uygulamaların içine Frida ile kanca atar; Android'de root'lu cihaz ve frida-server gerekir.",
-      "bilgi": { "ozet": "Proxy desteği olmayan uygulamaların trafiğini yakalar (Termux'ta çalışmaz).", "root": true } },
-    { "id": "neutron", "ad": "Neutron", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/neutron" }, "kaynak": "berylliumsec/neutron",
+      "bilgi": {
+        "ozet": "Proxy desteği olmayan uygulamaların trafiğini yakalar (Termux'ta çalışmaz).",
+        "root": true
+      },
+      "yerine": "trafik"
+    },
+    {
+      "id": "neutron",
+      "ad": "Neutron",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/neutron"
+      },
+      "kaynak": "berylliumsec/neutron",
       "calismaz": "PyTorch ve büyük bir dil modeli kullanır; geliştiricisi en az 32 GB RAM öneriyor. Telefonda kurulamaz/çalışmaz.",
-      "bilgi": { "ozet": "Yapay zekâ destekli etik hacking asistanı (Termux'ta çalışmaz)." } },
-    { "id": "toolhunt", "ad": "ToolHunt", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/ToolHunt" }, "kaynak": "cyberytti/ToolHunt",
+      "bilgi": {
+        "ozet": "Yapay zekâ destekli etik hacking asistanı (Termux'ta çalışmaz)."
+      },
+      "yerine": "yz-asistan"
+    },
+    {
+      "id": "toolhunt",
+      "ad": "ToolHunt",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/ToolHunt"
+      },
+      "kaynak": "cyberytti/ToolHunt",
       "calismaz": "Arama için PyTorch, sentence-transformers ve FAISS kullanır; bunlar Termux'ta derlenemez.",
-      "bilgi": { "ozet": "Güvenlik araçları için yerel arama motoru (Termux'ta çalışmaz)." } },
-    { "id": "osint-x", "ad": "osint-X", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/osint-X" }, "kaynak": "Whomrx666/osint-X",
-      "calismaz": "Kodu gizlenmiş (marshal + zlib + base64 ile paketlenip exec ile çalışıyor): ne yaptığı doğrulanamaz ve Python sürümüne bağlı olduğu için güncel Termux'ta büyük ihtimalle açılmaz. Güvenlik nedeniyle çalıştırılmaz. Yerine «Telefon bilgisi»ni kullan.",
-      "bilgi": { "ozet": "Telefon numarası OSINT aracı (gizlenmiş kod, çalıştırılmaz)." } },
-    { "id": "webspoilt", "ad": "Webspoilt", "kategori": "Çalışmayanlar",
-      "konum": { "tur": "dizin", "yol": "{araclar}/Webspoilt" }, "kaynak": "Deadshot0x7/Webspoilt",
-      "calismaz": "Menüsünde bir siteye DDoS (hizmet engelleme) saldırısı seçeneği var; panel bu aracı çalıştırmaz. IP öğrenme için Nmap ya da Termux Terminali'nde 'nslookup ornek.com' kullan.",
-      "bilgi": { "ozet": "Bilgi toplama + DDoS içeren araç (çalıştırılmaz)." } }
+      "bilgi": {
+        "ozet": "Güvenlik araçları için yerel arama motoru (Termux'ta çalışmaz)."
+      },
+      "yerine": "aracbul"
+    },
+    {
+      "id": "osint-x",
+      "ad": "osint-X",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/osint-X"
+      },
+      "kaynak": "Whomrx666/osint-X",
+      "calismaz": "Kodu gizlenmiş (marshal + zlib + base64 ile paketlenip exec ile çalışıyor): ne yaptığı doğrulanamaz ve Python sürümüne bağlı olduğu için güncel Termux'ta büyük ihtimalle açılmaz. Güvenlik nedeniyle çalıştırılmaz.",
+      "bilgi": {
+        "ozet": "Telefon numarası OSINT aracı (gizlenmiş kod, çalıştırılmaz)."
+      },
+      "yerine": "osintx"
+    },
+    {
+      "id": "webspoilt",
+      "ad": "Webspoilt",
+      "kategori": "Çalışmayanlar",
+      "konum": {
+        "tur": "dizin",
+        "yol": "{araclar}/Webspoilt"
+      },
+      "kaynak": "Deadshot0x7/Webspoilt",
+      "calismaz": "Menüsünde bir siteye DDoS (hizmet engelleme) saldırısı seçeneği var; panel bu aracı çalıştırmaz.",
+      "bilgi": {
+        "ozet": "Bilgi toplama + DDoS içeren araç (çalıştırılmaz)."
+      },
+      "yerine": "site-bilgi"
+    }
   ]
 }

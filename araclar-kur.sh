@@ -2,14 +2,18 @@
 # Termux'ta çalışan (ve çalışma ihtimali olan) tüm araçları ek paketleriyle kurar.
 #   bash araclar-kur.sh               -> hepsini kur / güncelle
 #   bash araclar-kur.sh --metasploit  -> Metasploit'i de dene (~1 GB)
+#   bash araclar-kur.sh --ollama      -> YZ Güvenlik Asistanı için Ollama'yı da kur
 # Bir adım hata verirse diğerleri devam eder; sonda özet tablosu çıkar.
 
 ARAC_DIZIN="${ARAC_DIZIN:-$HOME/araclar}"
 mkdir -p "$ARAC_DIZIN"
 export PATH="$PATH:$HOME/go/bin"
 export DEBIAN_FRONTEND=noninteractive
-METASPLOIT=0
-[ "$1" = "--metasploit" ] && METASPLOIT=1
+METASPLOIT=0; OLLAMA=0
+for arg in "$@"; do
+  case "$arg" in --metasploit) METASPLOIT=1 ;; --ollama) OLLAMA=1 ;; esac
+done
+PANEL_DIZIN="$(cd "$(dirname "$0")" && pwd)"
 
 YESIL='\033[32m'; KIRMIZI='\033[31m'; SARI='\033[33m'; MAVI='\033[36m'; KALIN='\033[1m'; SIFIR='\033[0m'
 declare -a OZET
@@ -95,8 +99,24 @@ echo -e "${SARI}-- TrafficWatch${SIFIR}"; pipk scapy colorama pyfiglet; sonuc "T
 echo -e "${SARI}-- Koleksiyon (ortak paketler)${SIFIR}"
 pipk requests beautifulsoup4 colorama tqdm python-whois dnspython; sonuc "Koleksiyon ortak paketleri" $?
 
+echo -e "${SARI}-- Yerleşik betikler (çalışmayan araçların yerine yazılanlar)${SIFIR}"
+mkdir -p "$HOME/.cache/arac-paneli"
+if [ -f "$PANEL_DIZIN/yardimcilar/kanca.c" ]; then
+  clang -shared -fPIC -O2 -o "$HOME/.cache/arac-paneli/kanca.so" "$PANEL_DIZIN/yardimcilar/kanca.c" -ldl
+  sonuc "Trafik İzleyici kancası (kanca.so)" $?
+fi
+python "$PANEL_DIZIN/yardimcilar/agtara.py" --uretici-indir >/dev/null 2>&1
+sonuc "Ağ Tarayıcı üretici veritabanı" $?
+pipk instaloader >/dev/null 2>&1; sonuc "instaloader (OSINT-X Instagram yedeği)" $?
+
 # ------------------------------------------------------------------ 6. isteğe bağlı
 baslik "6/6 İsteğe bağlı"
+if [ "$OLLAMA" = 1 ]; then
+  pkg install -y ollama; sonuc "Ollama" $?
+  echo "Model indirmek için: ollama serve &  ardından  ollama pull qwen2.5:1.5b"
+else
+  echo "Ollama atlandı (YZ Güvenlik Asistanı için: bash araclar-kur.sh --ollama)"
+fi
 if [ "$METASPLOIT" = 1 ]; then
   if pkg install -y metasploit; then sonuc "Metasploit" 0
   else
@@ -114,7 +134,7 @@ baslik "Özet"
 for satir in "${OZET[@]}"; do echo -e "  $satir"; done
 echo
 echo -e "Kontrol:"
-for k in nmap xsubfind3r xurlfind3r xcrawl3r sherlock user-scanner sqlmap tor torsocks proot; do
+for k in nmap xsubfind3r xurlfind3r xcrawl3r sherlock user-scanner sqlmap tor torsocks proot clang ollama; do
   if command -v "$k" >/dev/null 2>&1; then echo -e "  ${YESIL}✔${SIFIR} $k"; else echo -e "  ${KIRMIZI}✘${SIFIR} $k"; fi
 done
 echo

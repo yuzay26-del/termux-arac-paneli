@@ -117,11 +117,12 @@ $("#ana-sayfa").addEventListener("click", anaSayfa);
 
 async function hepsiniKur() {
   const msf = $("#msf-dahil").checked;
+  const ollama = $("#ollama-dahil").checked;
   if (!confirm("Termux'ta çalışan tüm araçlar ek paketleriyle kurulsun/güncellensin mi?\n\n" +
     "İlk kurulum 10-30 dakika sürebilir ve birkaç yüz MB indirir" + (msf ? " (Metasploit ile ~1 GB daha)" : "") +
     ".\nİlerleme alttaki terminalde görünür; bu sırada paneli kapatma.")) return;
   try {
-    const v = await api("/api/kur-hepsi", { metasploit: msf });
+    const v = await api("/api/kur-hepsi", { metasploit: msf, ollama });
     isEkle(v.is, true);
     durum.kurulumIsi = { is: v.is.id, arac: null };
     $("#terminal").scrollIntoView({ behavior: "smooth" });
@@ -218,7 +219,7 @@ async function aracSec(id, { betik, yenile } = {}) {
   // Termux'ta çalışmayan araç: nedenini göster, çalıştırma alanlarını gizle
   const cz = $("#calismaz-kutu");
   cz.classList.toggle("gizli", !d.calismaz);
-  if (d.calismaz) doldur(cz, el("b", { text: "⛔ Bu araç Termux'ta çalışmaz" }), d.calismaz);
+  if (d.calismaz) doldur(cz, el("b", { text: "⛔ Bu araç Termux'ta çalışmaz" }), d.calismaz, yerineDugme(d));
 
   // Nasıl kullanılır? — kayıttaki adımlar, yoksa eylemlerden üretilmiş genel adımlar
   const adimlar = d.kullanim?.length ? d.kullanim : genelAdimlar(d);
@@ -477,6 +478,16 @@ function kabukAc(d) {
 }
 
 /* ------------------------------------------------------------ (i) bilgi penceresi */
+// Çalışmayan aracın yerine yazılmış betiğe geçiş düğmesi
+function yerineDugme(d, modal) {
+  if (!d.yerine) return null;
+  const hedef = durum.araclar.find((a) => a.id === d.yerine);
+  const ad = hedef ? hedef.ad : d.yerine;
+  return el("div", { class: "yerine-kutu" },
+    el("span", { text: "Aynı işi Termux'ta yapan karşılığı: " }),
+    el("button", { class: "ana-dugme", text: "→ " + ad + " aracını aç", onclick: () => { if (modal) $("#modal").classList.add("gizli"); aracSec(d.yerine); } }));
+}
+
 async function bilgiGoster(id, hazir) {
   let d = hazir;
   if (!d) {
@@ -496,7 +507,8 @@ async function bilgiGoster(id, hazir) {
       el("div", { class: "arac-ikon", style: `--vurgu:${kb.renk}`, text: aracIkon(d) }),
       el("div", {}, el("h2", { text: d.ad }), (() => { const r = el("div", { class: "rozetler" }); rozetCiz(r, d); return r; })())),
     el("p", { text: b.ozet || "" }),
-    d.calismaz ? el("div", { class: "calismaz-kutu" }, el("b", { text: "⛔ Termux'ta çalışmaz" }), d.calismaz) : null,
+    d.calismaz ? el("div", { class: "calismaz-kutu" }, el("b", { text: "⛔ Termux'ta çalışmaz" }), d.calismaz, yerineDugme(d, true)) : null,
+    d.yerine_gecer ? el("p", { class: "yerine-not", text: "↺ " + d.yerine_gecer + " aracının Termux'ta çalışan karşılığıdır (aynı mantık, root'suz)." }) : null,
     b.ne_yapar ? bolum("Ne yapar?", el("p", { text: b.ne_yapar })) : null,
     d.kullanim?.length ? bolum("Adım adım kullanım", el("ol", { class: "adimlar" }, d.kullanim.map((s) => el("li", { text: s })))) : null,
     b.nasil ? bolum("Dikkat edilecekler", el("p", { text: b.nasil })) : null,
@@ -506,7 +518,7 @@ async function bilgiGoster(id, hazir) {
     bolum("Teknik bilgi",
       el("dl", { class: "bilgi-tablo" },
         el("dt", { text: "Durum" }), el("dd", { text: d.kurulu ? "Kurulu" : "Kurulu değil" }),
-        el("dt", { text: "Tür" }), el("dd", { text: ({ dizin: "Depo (betik)", komut: "Sistem komutu", kabuk: "Kabuk", koleksiyon: "Betik koleksiyonu", belge: "Belge" })[d.tur] || d.tur }),
+        el("dt", { text: "Tür" }), el("dd", { text: ({ dizin: "Depo (betik)", komut: "Sistem komutu", kabuk: "Kabuk", koleksiyon: "Betik koleksiyonu", belge: "Belge", yerlesik: "Panelle gelen betik" })[d.tur] || d.tur }),
         d.giris_metni ? el("dt", { text: "Komut" }) : null, d.giris_metni ? el("dd", {}, el("code", { text: d.giris_metni })) : null,
         d.dizin ? el("dt", { text: "Klasör" }) : null, d.dizin ? el("dd", {}, el("code", { text: d.dizin })) : null,
         el("dt", { text: "Root" }), el("dd", { text: b.root ? "Gerekir" : "Gerekmez" }),

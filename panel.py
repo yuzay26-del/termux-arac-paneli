@@ -371,6 +371,8 @@ def hepsini_kur_komutu(secenekler):
     argv = ["bash", os.path.join(KOK, "araclar-kur.sh")]
     if secenekler.get("metasploit"):
         argv.append("--metasploit")
+    if secenekler.get("ollama"):
+        argv.append("--ollama")
     return argv
 
 

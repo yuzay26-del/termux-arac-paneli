@@ -34,20 +34,37 @@ Panelin kendisi için bağımlılık yok: yalnızca Python standart kütüphanes
 | TrafficWatch | PCAP dosyası analizi | ✔ |
 | XSS Vibes | XSS testi | ✔ |
 | AutoPentestX | Otomatik tarama + PDF rapor | ⚠ tam tarama gerçek root ister |
-| Tor | Tor istemcisi, IP kontrolü, torsocks | ✔ yerleşik |
+| Tor Geçidi | Tor'u başlat, IP göster/değiştir, otomatik IP değiştirme, Tor kabuğu | ✔ yerleşik |
 | Metasploit | Sızma testi çerçevesi | ⚠ Termux deposunda olmayabilir (`--metasploit`) |
 | Ethical Hacking Tools (Python) | Betik koleksiyonu | ✔ (betiğe göre) |
 | One-Liner OSINT, Ethical Hacking Tools listesi | Belgeler | ✔ |
 
-**Kurulmayanlar** (klasörleri varsa panelde «Çalışmayanlar» altında nedeniyle görünür):
-NetProbe (ham ARP, gerçek root), GhostRoute ve IPGhost (sudo/iptables/systemd — yerine «Tor»), Deluder (Frida + root),
-Neutron ve ToolHunt (PyTorch, çok RAM), osint-X (gizlenmiş kod — yerine «Telefon bilgisi»), Webspoilt (DDoS özelliği içeriyor).
+## Çalışmayan araçların yerine yazılan betikler
+
+Bazı araçlar Termux'ta çalışmaz (root, systemd, Frida, PyTorch isterler). Kaynak kodları incelendi ve aynı işi aynı mantıkla
+yapan, **root istemeyen** betikler `yardimcilar/` klasörüne yazıldı. Panel bunları kendisiyle getirir; orijinal aracın klasörü
+varsa «Çalışmayanlar» altında nedeniyle birlikte görünür ve «→ … aracını aç» düğmesi karşılığına götürür.
+
+| Orijinal | Neden çalışmaz | Yerine | Nasıl aynı işi yapar |
+|---|---|---|---|
+| NetProbe | scapy ile ham ARP (root) | **Ağ Tarayıcı** `agtara.py` | TCP yoklaması + ping ile ayaktaki cihazlar; NetBIOS/mDNS/ters DNS ile ad, NetBIOS'tan MAC, Wireshark veritabanından üretici. Canlı izleme (`-l`), üretici (`-m`) ve aralık (`-r`) süzgeci, CSV/JSON kaydı |
+| GhostRoute, IPGhost | iptables, sudo, systemd | **Tor Geçidi** `torgecit.py` | Kendi torrc'si ile Tor; yeni IP için kontrol portuna `SIGNAL NEWNYM`; aralıklarla otomatik IP değiştirme; check.torproject.org ile sızıntı kontrolü; `torsocks --shell` ile Tor kabuğu |
+| Deluder | Frida + root | **Trafik İzleyici** `trafik.py` + `kanca.c` | LD_PRELOAD kancasıyla `send/recv/sendto/recvfrom` ve `SSL_read/SSL_write` yakalanır (HTTPS şifresi çözülmüş görünür); araya giren TCP vekili modu |
+| Neutron | PyTorch, 32 GB RAM | **YZ Güvenlik Asistanı** `yz-asistan.py` | Model Ollama ile çalışır; Türkçe güvenlik asistanı talimatı, dosya (tarama çıktısı) ekleme, sohbet modu |
+| ToolHunt | PyTorch + FAISS | **Araç Bulucu** `aracbul.py` | Aynı 2860 araçlık liste; ToolHunt'taki BM25 puanlaması + Türkçe→İngilizce eş anlamlılar + bulanık ad eşleşmesi |
+| osint-X | Gizlenmiş kod (denetlenemez) | **OSINT-X (açık kod)** `osintx.py` | Telefon numarası (çevrimdışı), IP konumu, herkese açık Instagram profili |
+| Webspoilt | DDoS seçeneği içeriyor | **Site Bilgi** `site-bilgi.py` | DNS (DoH), HTTP yönlendirme + güvenlik başlıkları, TLS sertifikası, robots.txt, yaygın portlar, IP konumu, WHOIS. **DDoS kısmı yazılmadı.** |
+
+Sınırlar: root olmadan telefonun *tüm* trafiği Tor'a yönlendirilemez (yalnızca Tor kabuğundaki komutlar); Android ARP tablosunu
+gizlediği için MAC çoğu cihazda görünmez; Trafik İzleyici yalnızca Termux'ta başlatılan, OpenSSL/libc kullanan programları izler
+(Android uygulamaları ve Go ile yazılmış araçlar izlenemez).
 
 Hepsini kurmak için panelde ana sayfadaki düğme ya da:
 
 ```bash
 bash ~/arac-paneli/araclar-kur.sh             # Metasploit hariç
 bash ~/arac-paneli/araclar-kur.sh --metasploit
+bash ~/arac-paneli/araclar-kur.sh --ollama     # YZ Güvenlik Asistanı için
 ```
 
 ## Kurulum (Termux)
@@ -98,7 +115,9 @@ Araçları yalnızca kendi cihaz ve ağlarında ya da yazılı izin aldığın s
 }
 ```
 
-- `konum.tur`: `dizin` (depo), `komut` (PATH'teki program), `kabuk`, `koleksiyon` (çok betikli depo), `belge` (yalnızca README).
+- `konum.tur`: `dizin` (depo), `komut` (PATH'teki program), `kabuk`, `koleksiyon` (çok betikli depo), `belge` (yalnızca README),
+  `yerlesik` (`yardimcilar/` içindeki betik; `moduller` ve `programlar` kurulu mu diye denetlenir).
+- `calismaz`: Termux'ta çalışmama nedeni; `yerine`: karşılığı olan aracın `id`'si.
 - Alan türleri: `metin`, `sayi`, `bayrak` (onay kutusu), `secim` (`secenekler` listesiyle).
 - `eylemler` yazılmazsa form tamamen `--help` çıktısından üretilir. `"yardim_kesfi": false` bunu kapatır.
 - `kur`: özel kurulum komutu (ör. `["pkg","install","-y","nmap"]`). Yoksa `kaynak` deposu klonlanır.
@@ -113,4 +132,5 @@ Araçları yalnızca kendi cihaz ve ağlarında ya da yazılı izin aldığın s
 | `araclar.json` | Araç kayıtları ve (i) bilgileri, kategori renkleri |
 | `web/` | Arayüz (HTML/CSS/JS, çerçevesiz) |
 | `kur.sh` | Termux kurulumu, `panel` komutu, widget kısayolu |
-| `test_kesif.py` | `python -m unittest test_kesif` |
+| `yardimcilar/` | Yerleşik betikler (telefon, agtara, torgecit, trafik + kanca.c, yz-asistan, aracbul, osintx, site-bilgi) ve ortak.py |
+| `test_kesif.py`, `test_yardimcilar.py` | `python -m unittest test_kesif test_yardimcilar` |
